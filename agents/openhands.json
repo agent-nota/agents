@@ -1,0 +1,153 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "openhands",
+  "identity": {
+    "vendor": {
+      "id": "all-hands-ai",
+      "name": "All Hands AI"
+    },
+    "display_name": "OpenHands",
+    "description": "AI-driven development platform for running coding agents in a desktop app or browser-based Agent Canvas.",
+    "status": "active",
+    "surfaces": ["desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://openhands.dev/",
+      "docs": "https://docs.openhands.dev/",
+      "github": "https://github.com/OpenHands/OpenHands",
+      "changelog": "https://github.com/OpenHands/OpenHands/releases"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["opendevin"]
+  },
+  "icon": {
+    "color": "icons/openhands/color.svg",
+    "light": "icons/openhands/light.svg",
+    "dark": "icons/openhands/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.openhands.dev/overview/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Project AGENTS.md instructions are included in the initial system prompt; persistent memory files add user and project context across sessions.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Repository instructions; CLAUDE.md and GEMINI.md are also recognized."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.openhands/memory/MEMORY.md"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Opt-in user persistent memory."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".openhands/memory/MEMORY.md"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Opt-in project persistent memory."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.openhands.dev/openhands/usage/settings/mcp-settings"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are managed through Agent Canvas settings and stored in the local settings store; no per-project MCP file is documented.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.openhands/settings.json"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Local settings store for MCP servers, scoped to the active backend; manage entries from Customize."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.openhands.dev/overview/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; project skills outrank user skills, and legacy .openhands skill directories are also read.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "User skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Project skills, ranked above user and public skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://docs.openhands.dev/openhands/usage/customization/repository"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Agent Canvas settings live in the local settings store; repositories can add hooks and setup scripts under .openhands.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.openhands/settings.json"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Local Agent Canvas settings for the active backend."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".openhands/hooks.json"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Repository lifecycle hooks."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "text",
+        "paths": {
+          "default": ".openhands/setup.sh"
+        },
+        "surfaces": ["desktop", "web"],
+        "description": "Repository setup script run when OpenHands starts working with the repository."
+      }
+    ]
+  }
+}

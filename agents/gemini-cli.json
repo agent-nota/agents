@@ -1,0 +1,254 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "gemini-cli",
+  "identity": {
+    "vendor": {
+      "id": "google",
+      "name": "Google"
+    },
+    "display_name": "Gemini CLI",
+    "description": "Google's open-source AI coding Agent for the terminal with IDE companion and ACP integration.",
+    "status": "active",
+    "aliases": [],
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://geminicli.com",
+      "docs": "https://geminicli.com/docs/",
+      "github": "https://github.com/google-gemini/gemini-cli",
+      "changelog": "https://geminicli.com/docs/changelogs/"
+    },
+    "last_verified": "2026-11-25"
+  },
+  "icon": {
+    "color": "icons/gemini-cli/color.svg",
+    "light": "icons/gemini-cli/light.svg",
+    "dark": "icons/gemini-cli/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://geminicli.com/docs/cli/gemini-md/",
+      "other": [
+        {
+          "title": "Configuration reference",
+          "url": "https://geminicli.com/docs/reference/configuration/"
+        }
+      ]
+    },
+    "last_verified": "2026-11-25",
+    "description": "Hierarchical GEMINI.md instruction files concatenated from global user context through workspace root, ancestors, and accessed subdirectories; more specific project files override broader user instructions.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.gemini/GEMINI.md",
+          "win32": "%USERPROFILE%\\.gemini\\GEMINI.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Personal instruction file applied across all projects."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "GEMINI.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared project instruction file discovered at workspace root, ancestor directories, and accessed subdirectories."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["managed", "project", "user"],
+    "links": {
+      "docs": "https://geminicli.com/docs/tools/mcp-server/",
+      "other": [
+        {
+          "title": "Enterprise configuration",
+          "url": "https://geminicli.com/docs/cli/enterprise/"
+        }
+      ]
+    },
+    "last_verified": "2026-11-25",
+    "description": "Model Context Protocol (MCP) server configuration in settings.json files; managed system settings take highest precedence, followed by project and user settings.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/gemini-cli/settings.json",
+          "darwin": "/Library/Application Support/GeminiCli/settings.json",
+          "linux": "/etc/gemini-cli/settings.json",
+          "win32": "C:\\ProgramData\\gemini-cli\\settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "System-wide administrator settings file whose MCP server definitions override project and user entries."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".gemini/settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project-level settings file containing workspace MCP server definitions."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.gemini/settings.json",
+          "win32": "%USERPROFILE%\\.gemini\\settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Personal settings file containing cross-project MCP server definitions."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://geminicli.com/docs/cli/skills/"
+    },
+    "last_verified": "2026-11-25",
+    "description": "Skill directories discovered across workspace and user scopes; project skills override user skills, and .agents/skills takes precedence over .gemini/skills within each scope.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Interoperable project skills directory shared via version control; takes precedence over .gemini/skills within the project scope."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".gemini/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project skills directory shared via version control."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills",
+          "win32": "%USERPROFILE%\\.agents\\skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Interoperable personal skills directory; takes precedence over ~/.gemini/skills within the user scope."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/skills",
+          "win32": "%USERPROFILE%\\.gemini\\skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Personal skills directory available across all projects."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://geminicli.com/docs/reference/configuration/",
+      "other": [
+        {
+          "title": "Settings reference",
+          "url": "https://geminicli.com/docs/cli/settings/"
+        },
+        {
+          "title": "Enterprise configuration",
+          "url": "https://geminicli.com/docs/cli/enterprise/"
+        },
+        {
+          "title": "Policy engine",
+          "url": "https://geminicli.com/docs/reference/policy-engine/"
+        }
+      ]
+    },
+    "last_verified": "2026-11-25",
+    "description": "JSON settings files and TOML policy directories; managed system settings.json and admin policies take highest precedence, followed by trusted project settings.json and user settings and policies, while system-defaults.json provides lowest-precedence baseline defaults.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/gemini-cli/settings.json",
+          "darwin": "/Library/Application Support/GeminiCli/settings.json",
+          "linux": "/etc/gemini-cli/settings.json",
+          "win32": "C:\\ProgramData\\gemini-cli\\settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "System-wide administrator settings overrides taking precedence over project, user, and system default settings."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/gemini-cli/system-defaults.json",
+          "darwin": "/Library/Application Support/GeminiCli/system-defaults.json",
+          "linux": "/etc/gemini-cli/system-defaults.json",
+          "win32": "C:\\ProgramData\\gemini-cli\\system-defaults.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "System-wide baseline default settings overridden by user, project, and system override settings."
+      },
+      {
+        "scope": "managed",
+        "kind": "directory",
+        "paths": {
+          "default": "/etc/gemini-cli/policies",
+          "darwin": "/Library/Application Support/GeminiCli/policies",
+          "linux": "/etc/gemini-cli/policies",
+          "win32": "C:\\ProgramData\\gemini-cli\\policies"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "System-wide administrator TOML policy directory enforcing tool execution rules above user policies."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".gemini/settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project-specific settings file overriding user settings and system defaults in trusted workspaces."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.gemini/settings.json",
+          "win32": "%USERPROFILE%\\.gemini\\settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Personal settings file applied across all sessions."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/policies",
+          "win32": "%USERPROFILE%\\.gemini\\policies"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Personal TOML policy directory defining user tool execution rules."
+      }
+    ]
+  }
+}

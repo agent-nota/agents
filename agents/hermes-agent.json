@@ -1,0 +1,152 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "hermes-agent",
+  "identity": {
+    "vendor": {
+      "id": "nous-research",
+      "name": "Nous Research"
+    },
+    "display_name": "Hermes Agent",
+    "description": "Self-improving general-purpose agent with persistent memory, terminal, desktop, and Web Dashboard surfaces.",
+    "status": "active",
+    "surfaces": ["cli", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://hermes-agent.nousresearch.com",
+      "docs": "https://hermes-agent.nousresearch.com/docs",
+      "github": "https://github.com/NousResearch/hermes-agent",
+      "changelog": "https://github.com/NousResearch/hermes-agent/releases"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["hermes"]
+  },
+  "icon": {
+    "color": "icons/hermes-agent/color.svg",
+    "light": "icons/hermes-agent/light.svg",
+    "dark": "icons/hermes-agent/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Hermes loads a user SOUL.md from the Hermes home and project instruction files, preferring .hermes.md and AGENTS.override.md before AGENTS.md, CLAUDE.md, and Cursor rule files.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.hermes/SOUL.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User-global persona and instructions; HERMES_HOME relocates the directory."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".hermes.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Highest-precedence project instruction file."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project instructions; AGENTS.override.md, CLAUDE.md, and Cursor rules are also recognized."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcp_servers in the user YAML configuration; project-level MCP configuration is not documented.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.hermes/config.yaml"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User MCP servers and OAuth integration."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; project skills outrank local and external skill directories, and project skills require trust.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.hermes/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".hermes/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project skills, ranked first."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/configuration"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Hermes configuration is YAML in the Hermes home, with environment and OAuth state files beside it; command-line arguments override the config file.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.hermes/config.yaml"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User configuration."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "text",
+        "paths": {
+          "default": "~/.hermes/.env"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Environment variables and secrets."
+      }
+    ]
+  }
+}

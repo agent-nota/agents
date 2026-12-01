@@ -1,0 +1,202 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "qwen-code",
+  "identity": {
+    "vendor": {
+      "id": "alibaba",
+      "name": "Alibaba"
+    },
+    "display_name": "Qwen Code",
+    "description": "Qwen's open-source terminal coding agent with IDE integrations and official desktop and web-shell surfaces.",
+    "status": "active",
+    "aliases": ["qwen", "qwen-cli"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://qwenlm.github.io/qwen-code-docs/en/",
+      "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/overview/",
+      "github": "https://github.com/QwenLM/qwen-code",
+      "changelog": "https://github.com/QwenLM/qwen-code/blob/main/CHANGELOG.md"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/qwen-code/color.svg",
+    "light": "icons/qwen-code/light.svg",
+    "dark": "icons/qwen-code/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/features/memory/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.qwen/QWEN.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Global memory loaded at session start."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "QWEN.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project memory at the project root."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".qwen/QWEN.local.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal project memory; loads after QWEN.md and can supplement or override it."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Other-AI-tool instructions in the repository."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.qwen/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User-scope mcpServers, the default for qwen mcp add."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".qwen/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project-scope mcpServers written with --scope project."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.qwen/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal skills, each with a SKILL.md file."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared personal skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".qwen/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/qwen-code/settings.json",
+          "darwin": "/Library/Application Support/QwenCode/settings.json",
+          "win32": "C:\\ProgramData\\qwen-code\\settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "System settings; overridable with QWEN_CODE_SYSTEM_SETTINGS_PATH."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/qwen-code/system-defaults.json",
+          "darwin": "/Library/Application Support/QwenCode/system-defaults.json",
+          "win32": "C:\\ProgramData\\qwen-code\\system-defaults.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "System defaults; overridable with QWEN_CODE_SYSTEM_DEFAULTS_PATH."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.qwen/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User settings."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".qwen/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project settings."
+      }
+    ]
+  }
+}

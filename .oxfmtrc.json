@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "printWidth": 120,
+  "proseWrap": "preserve",
+  "quoteProps": "as-needed",
+  "semi": true,
+  "singleQuote": true,
+  "sortPackageJson": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "useTabs": false,
+  "ignorePatterns": [
+    "dist/**",
+    "site/dist/**",
+    "site/public/agents.json",
+    "site/public/by-vendor.json",
+    "site/public/agents/**",
+    "site/public/schema/**",
+    "site/public/icons/**",
+    "node_modules/**",
+    "pnpm-lock.yaml",
+    "LICENSE",
+    "**/src/components/ui/**"
+  ]
+}

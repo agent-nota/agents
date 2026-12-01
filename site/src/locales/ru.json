@@ -1,0 +1,133 @@
+{
+  "common": {
+    "repository": "Репозиторий",
+    "agentsJson": "agents.json",
+    "schema": "Схема",
+    "copied": "Скопировано"
+  },
+  "language": {
+    "groupLabel": "Язык"
+  },
+  "theme": {
+    "groupLabel": "Тема",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "system": "Системная"
+  },
+  "iconMode": {
+    "groupLabel": "Иконки",
+    "color": "Цветные",
+    "adaptive": "Адаптивные"
+  },
+  "home": {
+    "title": "Каталог агентов",
+    "activeAgents_one": "{{count}} активный агент",
+    "activeAgents_few": "{{count}} активных агента",
+    "activeAgents_many": "{{count}} активных агентов",
+    "activeAgents_other": "{{count}} активного агента",
+    "searchLabel": "Поиск агентов",
+    "searchPlaceholder": "Поиск по названию, ID, вендору или псевдониму",
+    "searchClear": "Очистить поиск",
+    "filtersLabel": "Фильтры",
+    "surfacesLabel": "Интерфейсы",
+    "platformsLabel": "Платформы",
+    "sectionsLabel": "Разделы",
+    "filterClear": "Очистить фильтры",
+    "vendorFilterLabel": "Вендор",
+    "vendorAll": "Все вендоры",
+    "resetFilters": "Сбросить фильтры",
+    "emptyTitle": "Подходящих агентов не найдено",
+    "emptyBody": "Измените запрос или фильтры либо сбросьте их, чтобы просмотреть весь каталог."
+  },
+  "card": {
+    "locations_one": "{{count}} расположение",
+    "locations_few": "{{count}} расположения",
+    "locations_many": "{{count}} расположений",
+    "locations_other": "{{count}} расположения"
+  },
+  "agent": {
+    "backToCatalog": "Назад в каталог",
+    "copyId": "Копировать ID",
+    "vendor": "Вендор",
+    "aliases": "Псевдонимы",
+    "surfaces": "Интерфейсы",
+    "platforms": "Платформы",
+    "lastVerified": "Последняя сверка",
+    "linksTitle": "Ссылки",
+    "precedenceLabel": "Приоритет",
+    "precedenceHint": "От высокого к низкому. Реестр фиксирует порядок, указанный в документации, и не объединяет конфигурации.",
+    "sectionLinksTitle": "Документация",
+    "locationsTitle": "Расположения",
+    "pathDefault": "По умолчанию",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "Используется значение по умолчанию",
+    "iconsTitle": "Варианты иконок",
+    "iconOnLight": "На светлом",
+    "iconOnDark": "На тёмном",
+    "iconFallback": "Откат к color",
+    "copyIconUrl": "Копировать URL SVG",
+    "downloadIcon": "Скачать SVG",
+    "codeTitle": "Исходные данные и интеграция",
+    "integrationTab": "Примеры интеграции",
+    "rawJson": "Исходный JSON",
+    "copyJson": "Копировать JSON",
+    "downloadJson": "Скачать JSON",
+    "openJson": "Открыть статический JSON",
+    "esmImport": "ESM-импорт",
+    "staticFetch": "Статический HTTP fetch",
+    "copyCode": "Копировать код",
+    "schema": "Схема агента"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "description": "Указанный путь или идентификатор агента не существует. Возможно, запись перенесена в архив или ссылка неверна.",
+    "backToCatalog": "Назад в каталог"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "Рабочий стол",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "Управляемый",
+      "user": "Пользовательский",
+      "project": "Проектный",
+      "project_local": "Локальный для проекта"
+    },
+    "kind": {
+      "file": "Файл",
+      "directory": "Каталог"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "Официальный сайт",
+      "docs": "Документация",
+      "github": "GitHub",
+      "changelog": "История изменений",
+      "other": "Другое"
+    },
+    "section": {
+      "context": "Контекст",
+      "mcp": "MCP",
+      "skills": "Навыки",
+      "configuration": "Конфигурация"
+    }
+  }
+}

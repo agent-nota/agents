@@ -1,0 +1,129 @@
+{
+  "common": {
+    "repository": "仓库",
+    "agentsJson": "agents.json",
+    "schema": "Schema",
+    "copied": "已复制"
+  },
+  "language": {
+    "groupLabel": "语言"
+  },
+  "theme": {
+    "groupLabel": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "iconMode": {
+    "groupLabel": "图标",
+    "color": "彩色",
+    "adaptive": "跟随主题"
+  },
+  "home": {
+    "title": "Agent 目录",
+    "activeAgents_one": "{{count}} 个 Agent",
+    "activeAgents_other": "{{count}} 个 Agent",
+    "searchLabel": "搜索 Agent",
+    "searchPlaceholder": "搜索名称、标识、厂商或别名",
+    "searchClear": "清除搜索",
+    "filtersLabel": "筛选",
+    "surfacesLabel": "界面",
+    "platformsLabel": "平台",
+    "sectionsLabel": "配置分区",
+    "filterClear": "清除筛选",
+    "vendorFilterLabel": "厂商",
+    "vendorAll": "全部厂商",
+    "resetFilters": "重置筛选",
+    "emptyTitle": "没有匹配的 Agent",
+    "emptyBody": "调整搜索词或筛选条件，或直接重置以浏览完整目录。"
+  },
+  "card": {
+    "locations_one": "{{count}} 个配置位置",
+    "locations_other": "{{count}} 个配置位置"
+  },
+  "agent": {
+    "backToCatalog": "返回目录",
+    "copyId": "复制标识",
+    "vendor": "厂商",
+    "aliases": "别名",
+    "surfaces": "界面",
+    "platforms": "平台",
+    "lastVerified": "最后核实",
+    "linksTitle": "外链",
+    "precedenceLabel": "优先级",
+    "precedenceHint": "从高到低排列。注册表只记录文档声明的顺序，不负责合并配置。",
+    "sectionLinksTitle": "文档",
+    "locationsTitle": "配置位置",
+    "pathDefault": "默认",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "使用默认值",
+    "iconsTitle": "图标变体",
+    "iconOnLight": "浅色底板",
+    "iconOnDark": "深色底板",
+    "iconFallback": "回退自 color",
+    "copyIconUrl": "复制 SVG 地址",
+    "downloadIcon": "下载 SVG",
+    "codeTitle": "原始数据与集成",
+    "integrationTab": "集成代码",
+    "rawJson": "原始 JSON",
+    "copyJson": "复制 JSON",
+    "downloadJson": "下载 JSON",
+    "openJson": "打开静态 JSON",
+    "esmImport": "ESM 导入",
+    "staticFetch": "静态 HTTP fetch",
+    "copyCode": "复制代码",
+    "schema": "Agent Schema"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "description": "你访问的路径或 Agent 标识不存在，可能已被归档或链接有误。",
+    "backToCatalog": "返回目录"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "桌面",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "托管",
+      "user": "用户",
+      "project": "项目",
+      "project_local": "项目本地"
+    },
+    "kind": {
+      "file": "文件",
+      "directory": "目录"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "官网",
+      "docs": "文档",
+      "github": "GitHub",
+      "changelog": "更新日志",
+      "other": "其他"
+    },
+    "section": {
+      "context": "上下文",
+      "mcp": "MCP",
+      "skills": "技能",
+      "configuration": "配置"
+    }
+  }
+}

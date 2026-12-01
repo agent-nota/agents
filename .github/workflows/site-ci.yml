@@ -1,0 +1,79 @@
+name: Site CI
+
+on:
+  push:
+    # 发布分支的检查由 pull_request 事件负责，避免同一提交在 push 与 PR 事件下各跑一遍。
+    # 只声明 branches-ignore 时，tag 属于未定义的 ref，tag push 不会触发本工作流。
+    branches-ignore:
+      - changeset-release/main
+    paths:
+      - '.github/workflows/site-ci.yml'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'agents/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'site/**'
+  pull_request:
+    paths:
+      - '.github/workflows/site-ci.yml'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'agents/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'site/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: mise.toml
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint site
+        run: pnpm --filter @agent-nota/agents-site run lint
+
+      - name: Check site formatting
+        run: pnpm --filter @agent-nota/agents-site run format:check
+
+      - name: Typecheck site
+        run: pnpm --filter @agent-nota/agents-site run typecheck
+
+      - name: Run site tests
+        run: pnpm --filter @agent-nota/agents-site run test
+
+      - name: Build site
+        run: pnpm --filter @agent-nota/agents-site run build

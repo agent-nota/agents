@@ -1,0 +1,201 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "deepseek-harness",
+  "identity": {
+    "vendor": {
+      "id": "deepseek",
+      "name": "DeepSeek"
+    },
+    "display_name": "DeepSeek Harness",
+    "description": "DeepSeek's open-source, plugin-based agent harness, available as a Web UI, desktop app, and CLI profiles.",
+    "status": "active",
+    "aliases": ["dsh"],
+    "surfaces": ["cli", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://deepseek.com/harness",
+      "docs": "https://deepseek-harness.github.io/deepseek-harness/",
+      "github": "https://github.com/deepseek-ai/deepseek-harness"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/deepseek-harness/color.svg",
+    "light": "icons/deepseek-harness/light.svg",
+    "dark": "icons/deepseek-harness/dark.svg"
+  },
+  "context": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/context/agent-instructions/README.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Workspace instructions load from the harness home and shared agents root, then from the project root down to the working directory, with local overlays applied in each directory.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.dsh/AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User-global instructions in the harness home; loaded first and omitted before the shared agents root when the byte budget is exceeded."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.agents/AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared user-global instructions loaded after the harness-home file."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project instructions discovered from the repository root to the working directory."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Claude-compatible project instructions loaded alongside AGENTS.md; duplicate content is loaded once."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.local.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Local overlay loaded after the base project files in the same directory."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.local.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Claude-compatible local overlay loaded after the base project files in the same directory."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-manager/README.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are managed through Settings or declared in Cordis patch files; one client instance runs per enabled server.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.dsh/profiles/<profile>/cordis.patch.yml"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Profile-level patch where Settings writes managed MCP servers under the MCP manager entry; the default Web profile is named web."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.dsh/cordis.patch.yml"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Home-level patch applied to every profile after its own patch."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Local skills are discovered from project and user roots; a skill is a directory bundle with SKILL.md or a flat <name>.md file, and custom roots can be added in the profile patch.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".dsh/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project skills with the highest rank; the project root is the nearest ancestor containing .git."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared project skills, ranked after .dsh/skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.dsh/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User skills in the harness home, ranked after project roots."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared user skills, ranked last by default."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://deepseek-harness.github.io/deepseek-harness/develop/basic/publish"
+    },
+    "last_verified": "2026-12-01",
+    "description": "A profile under the harness home composes shipped bundles with user patch layers; the home-level patch is applied after each profile's own patch.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.dsh/profiles/<profile>/cordis.patch.yml"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Profile-level user patch for plugin entries, models, MCP servers, and settings; the default Web profile is named web."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.dsh/cordis.patch.yml"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Home-level user patch shared by every profile and applied after the profile patch."
+      }
+    ]
+  }
+}

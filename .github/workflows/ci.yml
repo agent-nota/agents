@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    # 发布分支的检查由 pull_request 事件负责，避免同一提交在 push 与 PR 事件下各跑一遍。
+    # 只声明 branches-ignore 时，tag 属于未定义的 ref，tag push 不会触发本工作流。
+    branches-ignore:
+      - changeset-release/main
+    paths:
+      - '.changeset/**'
+      - '.github/workflows/**'
+      - '.gitignore'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'deprecated/**'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'agents/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'tsconfig.json'
+  pull_request:
+    # 与 push 的 paths 保持一致；文档与 site 改动不触发根 CI。
+    paths:
+      - '.changeset/**'
+      - '.github/workflows/**'
+      - '.gitignore'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'deprecated/**'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'agents/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'tsconfig.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: mise.toml
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Check formatting
+        run: pnpm run format:check
+
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
+      - name: Check agent data
+        run: pnpm run check
+
+      - name: Run tests and pack smoke
+        run: pnpm test
+
+      - name: Build dataset
+        run: pnpm run build

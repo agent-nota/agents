@@ -1,0 +1,129 @@
+{
+  "common": {
+    "repository": "Repository",
+    "agentsJson": "agents.json",
+    "schema": "Schema",
+    "copied": "Copied"
+  },
+  "language": {
+    "groupLabel": "Language"
+  },
+  "theme": {
+    "groupLabel": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "iconMode": {
+    "groupLabel": "Icons",
+    "color": "Color",
+    "adaptive": "Adaptive"
+  },
+  "home": {
+    "title": "Agent catalog",
+    "activeAgents_one": "{{count}} Agent",
+    "activeAgents_other": "{{count}} Agents",
+    "searchLabel": "Search Agents",
+    "searchPlaceholder": "Search name, id, vendor, or alias",
+    "searchClear": "Clear search",
+    "filtersLabel": "Filters",
+    "surfacesLabel": "Surfaces",
+    "platformsLabel": "Platforms",
+    "sectionsLabel": "Sections",
+    "filterClear": "Clear filters",
+    "vendorFilterLabel": "Vendor",
+    "vendorAll": "All vendors",
+    "resetFilters": "Reset filters",
+    "emptyTitle": "No matching Agents",
+    "emptyBody": "Adjust the search or filters, or reset them to browse the full catalog."
+  },
+  "card": {
+    "locations_one": "{{count}} location",
+    "locations_other": "{{count}} locations"
+  },
+  "agent": {
+    "backToCatalog": "Back to catalog",
+    "copyId": "Copy id",
+    "vendor": "Vendor",
+    "aliases": "Aliases",
+    "surfaces": "Surfaces",
+    "platforms": "Platforms",
+    "lastVerified": "Last verified",
+    "linksTitle": "Links",
+    "precedenceLabel": "Precedence",
+    "precedenceHint": "Ordered from highest to lowest. The registry records the documented order; it does not merge configuration.",
+    "sectionLinksTitle": "Documentation",
+    "locationsTitle": "Locations",
+    "pathDefault": "Default",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "Uses default",
+    "iconsTitle": "Icon variants",
+    "iconOnLight": "On light",
+    "iconOnDark": "On dark",
+    "iconFallback": "Falls back to color",
+    "copyIconUrl": "Copy SVG URL",
+    "downloadIcon": "Download SVG",
+    "codeTitle": "Raw data & integration",
+    "integrationTab": "Integration snippets",
+    "rawJson": "Raw JSON",
+    "copyJson": "Copy JSON",
+    "downloadJson": "Download JSON",
+    "openJson": "Open static JSON",
+    "esmImport": "ESM import",
+    "staticFetch": "Static HTTP fetch",
+    "copyCode": "Copy code",
+    "schema": "Agent Schema"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The path or Agent identifier does not exist. It may be archived or the link may be wrong.",
+    "backToCatalog": "Back to catalog"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "Desktop",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "Managed",
+      "user": "User",
+      "project": "Project",
+      "project_local": "Project local"
+    },
+    "kind": {
+      "file": "File",
+      "directory": "Directory"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "Official",
+      "docs": "Docs",
+      "github": "GitHub",
+      "changelog": "Changelog",
+      "other": "Other"
+    },
+    "section": {
+      "context": "Context",
+      "mcp": "MCP",
+      "skills": "Skills",
+      "configuration": "Configuration"
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "freebuff",
+  "identity": {
+    "vendor": {
+      "id": "codebuff",
+      "name": "CodebuffAI"
+    },
+    "display_name": "Freebuff",
+    "description": "Free, ad-supported coding agent for the terminal, desktop, and Web, sharing the Codebuff codebase.",
+    "status": "active",
+    "surfaces": ["cli", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://freebuff.com/",
+      "docs": "https://www.codebuff.com/docs",
+      "github": "https://github.com/CodebuffAI/freebuff"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/freebuff/color.svg",
+    "light": "icons/freebuff/light.svg",
+    "dark": "icons/freebuff/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://www.codebuff.com/docs/tips/knowledge-files"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Freebuff reads a user instruction file in the home directory and a project instruction file at the repository root, with CLAUDE.md as a fallback.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User instructions; ~/.CLAUDE.md is a fallback."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project instructions; CLAUDE.md is a fallback."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["user", "project"],
+    "links": {
+      "docs": "https://www.codebuff.com/docs/tips/mcp-servers"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are read from .agents/mcp.json files from the working directory upward and then the user home; later files override earlier ones, so the user file has the highest precedence.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.agents/mcp.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User MCP servers under mcpServers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".agents/mcp.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project MCP servers under mcpServers; parent directories are also read."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://www.codebuff.com/docs/tips/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; project roots load after Claude-compatible user roots, and project .agents/skills has the highest precedence.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.claude/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Claude-compatible user skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Claude-compatible project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project skills with the highest precedence."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://github.com/CodebuffAI/freebuff/blob/main/docs/agents-and-tools.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Freebuff stores CLI state, trusted agent directories, and credentials in a configuration directory; FREEBUFF_CONFIG_DIR overrides its absolute path.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/manicode"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Configuration directory for trusted directories and credentials."
+      }
+    ]
+  }
+}

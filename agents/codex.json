@@ -1,0 +1,316 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "codex",
+  "identity": {
+    "vendor": {
+      "id": "openai",
+      "name": "OpenAI"
+    },
+    "display_name": "ChatGPT",
+    "description": "OpenAI's coding agent, branded Codex in ChatGPT, available across CLI, IDE, desktop, and web surfaces.",
+    "status": "active",
+    "aliases": ["codex-cli", "chatgpt-codex"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://chatgpt.com/codex",
+      "docs": "https://learn.chatgpt.com/docs",
+      "github": "https://github.com/openai/codex",
+      "changelog": "https://learn.chatgpt.com/docs/changelog"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/codex/color.svg",
+    "light": "icons/codex/light.svg",
+    "dark": "icons/codex/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+      "other": [
+        {
+          "title": "Project instructions discovery",
+          "url": "https://learn.chatgpt.com/docs/config-file/config-advanced#project-instructions-discovery"
+        }
+      ]
+    },
+    "last_verified": "2026-11-25",
+    "description": "Instruction files concatenated from user home through repository root to working directory; project files and AGENTS.override.md override broader guidance.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.override.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Directory-level override instructions read instead of AGENTS.md in the same directory when present."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project instructions discovered from the repository root down to the working directory."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.codex/AGENTS.override.md",
+          "win32": "%USERPROFILE%\\.codex\\AGENTS.override.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal global override instructions read instead of ~/.codex/AGENTS.md when present."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.codex/AGENTS.md",
+          "win32": "%USERPROFILE%\\.codex\\AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal instructions applied across all local repositories."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["managed", "project", "user"],
+    "links": {
+      "docs": "https://learn.chatgpt.com/docs/extend/mcp",
+      "other": [
+        {
+          "title": "Managed configuration",
+          "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration"
+        }
+      ]
+    },
+    "last_verified": "2026-11-25",
+    "description": "Model Context Protocol (MCP) server configuration stored in TOML config files; managed requirements constrain allowed servers, and trusted project config.toml overrides user config.toml.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "/etc/codex/requirements.toml",
+          "darwin": "/etc/codex/requirements.toml",
+          "linux": "/etc/codex/requirements.toml",
+          "win32": "%ProgramData%\\OpenAI\\Codex\\requirements.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Administrator-enforced requirements file constraining permitted MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".codex/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-scoped MCP server definitions loaded in trusted repositories."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.codex/config.toml",
+          "win32": "%USERPROFILE%\\.codex\\config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal MCP server definitions shared across local Codex surfaces."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://learn.chatgpt.com/docs/build-skills"
+    },
+    "last_verified": "2026-11-25",
+    "description": "Skill directories discovered across admin, user, and repository locations; when names collide, Codex does not merge or override them and both can appear in skill selectors.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "directory",
+        "paths": {
+          "default": "/etc/codex/skills",
+          "darwin": "/etc/codex/skills",
+          "linux": "/etc/codex/skills",
+          "win32": "%ProgramData%\\OpenAI\\Codex\\skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Machine-wide administrator skills directory available to all users."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills",
+          "win32": "%USERPROFILE%\\.agents\\skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal skills directory available across all local repositories."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Repository skills directory shared through version control."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://learn.chatgpt.com/docs/config-file/config-basic",
+      "other": [
+        {
+          "title": "Advanced Configuration",
+          "url": "https://learn.chatgpt.com/docs/config-file/config-advanced"
+        },
+        {
+          "title": "Managed configuration",
+          "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration"
+        },
+        {
+          "title": "Rules",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/rules"
+        },
+        {
+          "title": "Hooks",
+          "url": "https://learn.chatgpt.com/docs/hooks"
+        }
+      ]
+    },
+    "last_verified": "2026-11-25",
+    "description": "TOML configuration, lifecycle hooks, and command-rule locations; managed requirements (requirements.toml) constrain all layers and legacy managed_config.toml overrides startup defaults, while trusted project config.toml overrides user config.toml and system config.toml provides lowest-precedence baseline defaults.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "/etc/codex/requirements.toml",
+          "darwin": "/etc/codex/requirements.toml",
+          "linux": "/etc/codex/requirements.toml",
+          "win32": "%ProgramData%\\OpenAI\\Codex\\requirements.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Administrator-enforced requirements constraining security-sensitive settings across all layers."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "/etc/codex/managed_config.toml",
+          "darwin": "/etc/codex/managed_config.toml",
+          "linux": "/etc/codex/managed_config.toml",
+          "win32": "%USERPROFILE%\\.codex\\managed_config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Legacy administrator-managed startup defaults file applied above user and project configuration."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "/etc/codex/config.toml",
+          "darwin": "/etc/codex/config.toml",
+          "linux": "/etc/codex/config.toml",
+          "win32": "%ProgramData%\\OpenAI\\Codex\\config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "System-wide baseline configuration file providing lowest-precedence defaults below user and project settings."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/codex/hooks.json",
+          "darwin": "/etc/codex/hooks.json",
+          "linux": "/etc/codex/hooks.json",
+          "win32": "%ProgramData%\\OpenAI\\Codex\\hooks.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "System-level lifecycle hooks configuration file."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".codex/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-scoped configuration overrides loaded from the repository root to the working directory in trusted repositories."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".codex/hooks.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-scoped lifecycle hooks configuration loaded in trusted repositories."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".codex/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-scoped command execution rules directory loaded in trusted repositories."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.codex/config.toml",
+          "win32": "%USERPROFILE%\\.codex\\config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal configuration file applied across all local projects."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.codex/hooks.json",
+          "win32": "%USERPROFILE%\\.codex\\hooks.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal lifecycle hooks configuration file."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.codex/rules",
+          "win32": "%USERPROFILE%\\.codex\\rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal command execution rules directory applied across all local projects."
+      }
+    ]
+  }
+}

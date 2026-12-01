@@ -1,0 +1,196 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "kiro",
+  "identity": {
+    "vendor": {
+      "id": "aws",
+      "name": "Amazon Web Services"
+    },
+    "display_name": "Kiro",
+    "description": "AWS's agentic AI engineering product, spanning IDE, CLI, web, and mobile, with spec-driven workflows, steering files, skills, custom agents, and MCP.",
+    "status": "active",
+    "aliases": ["kiro-cli", "kiro-ide"],
+    "surfaces": ["cli", "ide", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://kiro.dev/",
+      "docs": "https://kiro.dev/docs/",
+      "github": "https://github.com/kirodotdev/Kiro",
+      "changelog": "https://kiro.dev/changelog/"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/kiro/color.svg",
+    "light": "icons/kiro/light.svg",
+    "dark": "icons/kiro/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kiro.dev/docs/steering/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.kiro/steering/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Global AGENTS.md, always included with no inclusion modes."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.kiro/steering"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Global steering files with optional YAML front matter and always, fileMatch, manual, or auto inclusion modes."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".kiro/steering"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Workspace steering files, recursively read; product.md, tech.md, and structure.md form the default baseline."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Workspace-root or subdirectory AGENTS.md, discovered throughout the workspace and always included."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kiro.dev/docs/mcp/configuration/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.kiro/settings/mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User mcpServers shared by the IDE and CLI."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".kiro/settings/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Workspace mcpServers, hot-reloaded; only changed servers restart."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.kiro/agents/<name>.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User custom-agent mcpServers field, the highest-priority MCP layer."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".kiro/agents/<name>.json"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Workspace custom-agent mcpServers field, loaded only in a trusted workspace."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kiro.dev/docs/skills/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.kiro/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Global Agent Skills root; each skill is a directory with SKILL.md."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Global compatibility skills root for Kiro CLI 3.7.1 and later."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".kiro/skills"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Workspace Agent Skills root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Workspace compatibility skills root for Kiro CLI 3.7.1 and later."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kiro.dev/docs/custom-agents/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.kiro/agents"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Global custom agent definitions as JSON or Markdown; nested folders become names like team/planner."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".kiro/agents"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Workspace custom agent definitions, loaded only in a trusted workspace."
+      }
+    ]
+  }
+}

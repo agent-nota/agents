@@ -1,0 +1,282 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "cursor",
+  "identity": {
+    "vendor": {
+      "id": "spacexsi",
+      "name": "SpaceXSI"
+    },
+    "display_name": "Grok Build",
+    "description": "SpaceXSI's coding app, formerly Cursor, bringing the Cursor editor and agent harness together under the Grok Build brand.",
+    "status": "active",
+    "aliases": ["cursor-agent", "cursor-cli", "grok-build"],
+    "surfaces": ["cli", "ide", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://grok.com/product/build",
+      "docs": "https://docs.grok.com/build",
+      "github": "https://github.com/getcursor/cursor",
+      "changelog": "https://grok.com/release-notes"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/cursor/color.svg",
+    "light": "icons/cursor/light.svg",
+    "dark": "icons/cursor/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.grok.com/build/agents-window/rules"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".cursor/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project rules; the Agents Window reads .mdc files with frontmatter, while the Terminal UI reads only .md."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project and subdirectory Markdown instructions; nested files combine with parents and the more specific file wins."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".grok/rules"
+        },
+        "surfaces": ["cli"],
+        "description": "Terminal UI project rules, reading every Markdown file."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/rules"
+        },
+        "surfaces": ["cli"],
+        "description": "Terminal UI Claude compatibility rules."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.cursor/rules"
+        },
+        "surfaces": ["desktop"],
+        "description": "User rules for self-hosted workers; local user rules are otherwise configured in Customize > Rules."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.grok.com/build/agents-window/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".cursor/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project MCP servers under mcpServers, read by the editor, TUI, and self-hosted workers."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.cursor/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global MCP servers; not read by hosted Cloud Agents."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.grok/config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Terminal UI mcp_servers tables, managed with grok mcp add."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".grok/config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Project mcp_servers, limited to MCP servers, plugins, and permission rules."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://docs.grok.com/build/agents-window/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".cursor/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project skills for the Agents Window and legacy CLI."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project skills read by both surfaces."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".grok/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Terminal UI project skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.cursor/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User skills; only this directory syncs to Cloud Agents."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User skills read by both surfaces."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.grok/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Terminal UI user skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://docs.grok.com/build/settings"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.grok/config.toml",
+          "win32": "%USERPROFILE%\\.grok\\config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "User TUI configuration for models, mcp_servers, tools, permissions, and Cursor compatibility; GROK_HOME relocates it."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".grok/config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Project configuration; only mcp_servers, plugins, and permission are accepted."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.grok/managed_config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Enterprise defaults in the user Grok directory."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "/etc/grok/managed_config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Enterprise defaults at the system level."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.grok/requirements.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Policy pins in the user Grok directory."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "/etc/grok/requirements.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Policy pins at the system level."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.grok/sandbox.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "User sandbox profiles."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".grok/sandbox.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Project sandbox profiles."
+      }
+    ]
+  }
+}

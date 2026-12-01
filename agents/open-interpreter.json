@@ -1,0 +1,155 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "open-interpreter",
+  "identity": {
+    "vendor": {
+      "id": "open-interpreter",
+      "name": "Open Interpreter"
+    },
+    "display_name": "Open Interpreter",
+    "description": "Open-source coding agent with terminal, ACP editor, and desktop surfaces.",
+    "status": "active",
+    "surfaces": ["cli", "ide", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://www.openinterpreter.com/",
+      "docs": "https://www.openinterpreter.com/docs/terminal",
+      "github": "https://github.com/openinterpreter/openinterpreter",
+      "changelog": "https://github.com/openinterpreter/openinterpreter/releases"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["interpreter"]
+  },
+  "icon": {
+    "color": "icons/open-interpreter/color.svg",
+    "light": "icons/open-interpreter/light.svg",
+    "dark": "icons/open-interpreter/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://www.openinterpreter.com/docs/terminal/agents_md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "AGENTS.md files load from the repository root down to the working directory; a user-global file applies across projects, and an override file replaces it while present.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.openinterpreter/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User-global instructions; AGENTS.override.md replaces them while present."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project instructions from the repository root to the working directory."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://www.openinterpreter.com/docs/terminal/config"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcp_servers in TOML configuration; a trusted project config overrides the user config.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.openinterpreter/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User MCP server definitions."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".openinterpreter/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Trusted project MCP server definitions."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://www.openinterpreter.com/docs/terminal/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; local skills outrank personal skills, and bundled system skills are read-only.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.openinterpreter/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Legacy personal skills and the bundled system skills root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project skills with the highest precedence."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://www.openinterpreter.com/docs/terminal/config"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Configuration is TOML with user and trusted project files; project values override user values, and profiles can add further overrides.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.openinterpreter/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User configuration and profiles."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".openinterpreter/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Trusted project configuration."
+      }
+    ]
+  }
+}

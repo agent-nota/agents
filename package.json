@@ -1,0 +1,72 @@
+{
+  "name": "@agent-nota/agents",
+  "version": "0.0.0",
+  "description": "Vendor-neutral metadata registry for AI agents",
+  "homepage": "https://github.com/agent-nota/agents#readme",
+  "bugs": {
+    "url": "https://github.com/agent-nota/agents/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agent-nota/agents.git"
+  },
+  "files": [
+    "dist",
+    "agents",
+    "icons",
+    "schema",
+    "CHANGELOG.md",
+    "GLOSSARY.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./agents.json": "./dist/agents.json",
+    "./by-vendor.json": "./dist/by-vendor.json",
+    "./agents/*.json": "./dist/agents/*.json",
+    "./schema": "./dist/schema/agent.schema.json",
+    "./schema/*.json": "./dist/schema/*.json",
+    "./icons/*": "./icons/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "changeset": "changeset",
+    "check": "node scripts/build.ts --check",
+    "check-links": "node scripts/check-links.ts",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --deny-warnings scripts tests",
+    "prepack": "node scripts/build.ts",
+    "release": "pnpm run build && changeset publish",
+    "site:build": "pnpm --filter @agent-nota/agents-site run build",
+    "site:dev": "pnpm --filter @agent-nota/agents-site run dev",
+    "site:test": "pnpm --filter @agent-nota/agents-site run test",
+    "test": "node --test",
+    "validate": "node scripts/build.ts --check",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.0",
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^24.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

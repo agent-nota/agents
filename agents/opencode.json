@@ -1,0 +1,249 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "opencode",
+  "identity": {
+    "vendor": {
+      "id": "anomaly",
+      "name": "Anomaly"
+    },
+    "display_name": "OpenCode",
+    "description": "Open-source AI coding agent from Anomaly with a terminal CLI, desktop app, and web console.",
+    "status": "active",
+    "aliases": ["opencode-ai", "oc"],
+    "surfaces": ["cli", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://opencode.ai",
+      "docs": "https://opencode.ai/docs",
+      "github": "https://github.com/anomalyco/opencode",
+      "changelog": "https://opencode.ai/changelog"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/opencode/color.svg",
+    "light": "icons/opencode/light.svg",
+    "dark": "icons/opencode/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://opencode.ai/docs/rules/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/opencode/AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global instructions."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.claude/CLAUDE.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global fallback when no global AGENTS.md exists."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project instructions at the workspace and each parent directory toward the project root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Per-directory fallback in any directory lacking AGENTS.md."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/opencode/opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global instructions array adding relative, glob, absolute, or URL sources; opencode.jsonc is also accepted."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project instructions array; opencode.jsonc is also accepted."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://opencode.ai/docs/mcp-servers/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/opencode/opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global servers under mcp.servers.<name>; opencode.jsonc is also accepted."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project servers; opencode mcp add writes here. opencode.jsonc is also accepted."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".opencode/opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Alternate project config with higher precedence than the direct project config."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://opencode.ai/docs/skills/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/opencode/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.claude/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global Claude Code compatibility skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global shared compatibility skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".opencode/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project skills, searched upward to the filesystem root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project Claude Code compatibility skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project shared compatibility skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["managed", "project", "user"],
+    "links": {
+      "docs": "https://opencode.ai/docs/config/"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/opencode/opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Global config; opencode.jsonc is also accepted."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "/etc/opencode/opencode.json",
+          "darwin": "/Library/Application Support/opencode/opencode.json",
+          "win32": "%ProgramData%\\opencode\\opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "System config; the system directory also loads agents, commands, skills, and plugins."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Direct project config; opencode.jsonc is also accepted."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".opencode/opencode.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project config that overrides every direct config; opencode.jsonc is also accepted."
+      }
+    ]
+  }
+}

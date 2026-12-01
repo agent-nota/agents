@@ -1,0 +1,163 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "mistral-vibe",
+  "identity": {
+    "vendor": {
+      "id": "mistral",
+      "name": "Mistral AI"
+    },
+    "display_name": "Mistral Vibe",
+    "description": "Mistral AI's terminal-first coding agent, also available as a desktop app, VS Code extension, and Web client.",
+    "status": "active",
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://mistral.ai/products/vibe",
+      "docs": "https://docs.mistral.ai/vibe",
+      "github": "https://github.com/mistralai/mistral-vibe",
+      "changelog": "https://github.com/mistralai/mistral-vibe/releases"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["vibe"]
+  },
+  "icon": {
+    "color": "icons/mistral-vibe/color.svg",
+    "light": "icons/mistral-vibe/light.svg",
+    "dark": "icons/mistral-vibe/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.mistral.ai/vibe/code/cli/configuration"
+    },
+    "last_verified": "2026-12-01",
+    "description": "AGENTS.md files load from the working directory up to the trusted-folder root; the file closest to the working directory wins conflicts, and the user-level file applies across projects.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.vibe/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User-global instructions; VIBE_HOME relocates the directory."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project instructions from the working directory to the trusted-folder root; only trusted locations load."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.mistral.ai/vibe/code/cli/mcp-servers"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared as mcp_servers tables in the Vibe TOML configuration; project configuration uses the same file format as the user config.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.vibe/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User MCP server definitions."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".vibe/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project configuration layer; project-scope MCP precedence is not documented."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.mistral.ai/vibe/code/cli/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; custom skill paths load first, then project roots, then user roots.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.vibe/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User skills in the Vibe home."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".vibe/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project skills in a trusted folder."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.mistral.ai/vibe/code/cli/configuration-reference"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Vibe uses TOML configuration with a user file and a trusted project file; project values override matching user values and missing keys inherit.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.vibe/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User configuration, including models, MCP servers, agents, and prompts; VIBE_HOME relocates it."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".vibe/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project configuration, loaded from the nearest .vibe directory without passing the home directory."
+      }
+    ]
+  }
+}

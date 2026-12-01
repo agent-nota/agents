@@ -1,0 +1,131 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "goose",
+  "identity": {
+    "vendor": {
+      "id": "aaif",
+      "name": "Agentic AI Foundation"
+    },
+    "display_name": "Goose",
+    "description": "Open-source general-purpose AI coding agent, originally created by Block and now part of the Agentic AI Foundation.",
+    "status": "active",
+    "aliases": ["block-goose", "goose-cli"],
+    "surfaces": ["cli", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://goose-docs.ai",
+      "docs": "https://goose-docs.ai/docs/quickstart.md",
+      "github": "https://github.com/aaif-goose/goose",
+      "changelog": "https://github.com/aaif-goose/goose/releases"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/goose/color.svg",
+    "light": "icons/goose/light.svg",
+    "dark": "icons/goose/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://goose-docs.ai/docs/guides/context-engineering/using-goosehints.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "text",
+        "paths": {
+          "default": "~/.config/goose/.goosehints"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Global hints; configured context filenames are also searched under the Goose config directory."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "text",
+        "paths": {
+          "default": ".goosehints"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Project and ancestor-directory hints, loaded from the working directory up to the repository root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Default context file loaded alongside .goosehints; customize with CONTEXT_FILE_NAMES."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://goose-docs.ai/docs/getting-started/using-extensions.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.config/goose/config.yaml",
+          "win32": "%APPDATA%\\Block\\goose\\config\\config.yaml"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "MCP servers are declared under the extensions key in config.yaml."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://goose-docs.ai/docs/guides/context-engineering/using-skills.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Recommended cross-project skills root; each skill is a SKILL.md with YAML frontmatter."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Project-scoped skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://goose-docs.ai/docs/guides/config-files.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.config/goose/config.yaml",
+          "win32": "%APPDATA%\\Block\\goose\\config\\config.yaml"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Main configuration for the active provider, model, extensions, permissions, prompts, and secrets."
+      }
+    ]
+  }
+}

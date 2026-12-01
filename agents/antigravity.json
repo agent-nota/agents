@@ -1,0 +1,300 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "antigravity",
+  "identity": {
+    "vendor": {
+      "id": "google",
+      "name": "Google"
+    },
+    "display_name": "Google Antigravity",
+    "description": "Google's agent-first development platform spanning the Antigravity desktop app, standalone IDE, agy CLI, IDE extensions, and SDK.",
+    "status": "active",
+    "aliases": ["agy", "antigravity-cli", "antigravity-ide", "google-antigravity"],
+    "surfaces": ["cli", "ide", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://antigravity.google",
+      "docs": "https://antigravity.google/docs/overview",
+      "github": "https://github.com/google-antigravity/antigravity-sdk-python",
+      "changelog": "https://antigravity.google/docs/changelog"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/antigravity/color.svg",
+    "light": "icons/antigravity/light.svg",
+    "dark": "icons/antigravity/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://antigravity.google/docs/rules"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.gemini/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global always-on instructions read by the app, CLI, and IDE."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.gemini/GEMINI.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global Gemini-style always-on instructions."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.gemini/config/AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Global config-root instructions for the app and CLI."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.gemini/config/GEMINI.md"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Global config-root Gemini-style instructions."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/config/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global rule files with YAML frontmatter for trigger, description, and globs."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Workspace instructions loaded from the workspace root and each parent through the repository root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "GEMINI.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Workspace Gemini-style instructions at the same levels."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".agents/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Instructions in the workspace customization root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".agents/GEMINI.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Gemini-style instructions in the workspace customization root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Workspace rule files; only immediate markdown files are scanned unless .agents/rules.json is used."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".agents/rules.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Optional manifest for shared and nested rules."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agent/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Legacy workspace rules directory."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://antigravity.google/docs/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.gemini/config/mcp_config.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global mcpServers shared by the app, IDE, CLI, and plugins."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".agents/mcp_config.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Workspace mcpServers; also auto-discovered by the SDK."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://antigravity.google/docs/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/config/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global skills shared by the app, CLI, and standalone IDE."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/antigravity-cli/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Additional CLI-only global skills directory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Additional CLI-only global skills directory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/antigravity/skills"
+        },
+        "surfaces": ["ide"],
+        "description": "Legacy global skills directory for the standalone IDE."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Workspace skills; the app and CLI also scan parent directories to the repository root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agent/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Backward-compatible workspace skills directory."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://antigravity.google/docs/settings"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.gemini/antigravity-cli/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "agy main settings, validated by the Antigravity settings schema and stored with mode 0600."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.gemini/antigravity-cli/keybindings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "CLI keybindings."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.gemini/config/hooks.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Global CLI hooks."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".agents/hooks.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Workspace CLI hooks."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.gemini/antigravity-ide"
+        },
+        "surfaces": ["ide"],
+        "description": "Standalone IDE local data and config directory; no specific settings file is documented inside it."
+      }
+    ]
+  }
+}

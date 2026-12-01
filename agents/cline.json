@@ -1,0 +1,241 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "cline",
+  "identity": {
+    "vendor": {
+      "id": "cline",
+      "name": "Cline Bot"
+    },
+    "display_name": "Cline",
+    "description": "Open-source coding agent runtime from Cline Bot, delivered as VS Code and JetBrains extensions, a desktop app, and a CLI.",
+    "status": "active",
+    "aliases": ["cline-cli", "cline-vscode", "cline-ide"],
+    "surfaces": ["cli", "ide", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://cline.bot",
+      "docs": "https://docs.cline.bot",
+      "github": "https://github.com/cline/cline",
+      "changelog": "https://github.com/cline/cline/releases"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/cline/color.svg",
+    "light": "icons/cline/light.svg",
+    "dark": "icons/cline/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.cline.bot/customization/cline-rules"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".clinerules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Workspace rules; the VS Code Rules panel creates new files here, combined with .cline/rules."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".cline/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Workspace rules, combined with .clinerules."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-root cross-tool instructions, auto-detected."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".cursorrules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Auto-detected Cursor rules."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/Documents/Cline/Rules",
+          "win32": "%USERPROFILE%\\Documents\\Cline\\Rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global rules; Windows also checks OneDrive Documents variants."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.cline/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Additional global rules directory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/Cline/Rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Additional global rules directory."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.agents/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global cross-tool AGENTS instructions."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.cline.bot/mcp/configuring-mcp-servers"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.cline/data/settings/cline_mcp_settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "CLI mcpServers; CLINE_MCP_SETTINGS_PATH overrides the path. The IDE extension configures the same file through its UI."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["user", "project"],
+    "links": {
+      "docs": "https://docs.cline.bot/customization/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".cline/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Recommended project skills, committed for team sharing."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".clinerules/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Alternate project skills directory."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Claude compatibility directory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.cline/skills",
+          "win32": "%USERPROFILE%\\.cline\\skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Shared compatibility skills directory."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://docs.cline.bot/getting-started/config"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.cline"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Shared global root for the IDE, CLI, and SDK."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.cline/data/settings/global-settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "General settings."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.cline/data/settings/providers.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Provider credentials and configuration."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".cline"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Workspace root containing rules, workflows, skills, hooks, agents, and plugins."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".clinerules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Legacy workspace root containing rules, workflows, skills, and hooks."
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "pi",
+  "identity": {
+    "vendor": {
+      "id": "earendil",
+      "name": "Earendil Inc."
+    },
+    "display_name": "Pi",
+    "description": "Minimal, extensible terminal coding agent from the Pi agent toolkit.",
+    "status": "active",
+    "surfaces": ["cli"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://pi.dev",
+      "docs": "https://docs.pi.dev/latest",
+      "github": "https://github.com/earendil-works/pi",
+      "changelog": "https://pi.dev/changelog"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["pi-coding-agent"]
+  },
+  "icon": {
+    "color": "icons/pi/color.svg",
+    "light": "icons/pi/light.svg",
+    "dark": "icons/pi/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Context files load from the agent directory, the working directory, and parent directories; AGENTS.override.md replaces AGENTS.md or CLAUDE.md in the same directory.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.pi/agent/AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "User instructions applied across working directories; AGENTS.override.md and CLAUDE.md variants are also recognized."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Project instructions from the working directory and its parents; the nearest file applies."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcpServers; project entries replace user entries with the same name and are read only after project trust.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.pi/agent/mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "User-level MCP servers available in every project."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".pi/mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Project MCP servers, read after project trust."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; Pi also reads the shared agents skills roots and discovers project skills through the repository root.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.pi/agent/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "User skills and supporting files."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".pi/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared project skills discovered through the repository root."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "User configuration lives in the agent directory and project configuration in .pi; project settings override user settings and projects load only after trust.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.pi/agent/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "User settings, resource paths, and package declarations."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.pi/agent/models.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Compatible endpoints, models, and model overrides."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".pi/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Project settings, resource paths, and package declarations."
+      }
+    ]
+  }
+}

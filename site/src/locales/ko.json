@@ -1,0 +1,129 @@
+{
+  "common": {
+    "repository": "저장소",
+    "agentsJson": "agents.json",
+    "schema": "Schema",
+    "copied": "복사됨"
+  },
+  "language": {
+    "groupLabel": "언어"
+  },
+  "theme": {
+    "groupLabel": "테마",
+    "light": "라이트",
+    "dark": "다크",
+    "system": "시스템"
+  },
+  "iconMode": {
+    "groupLabel": "아이콘",
+    "color": "컬러",
+    "adaptive": "테마 맞춤"
+  },
+  "home": {
+    "title": "에이전트 카탈로그",
+    "activeAgents_one": "활성 에이전트 {{count}}개",
+    "activeAgents_other": "활성 에이전트 {{count}}개",
+    "searchLabel": "에이전트 검색",
+    "searchPlaceholder": "이름, ID, 벤더 또는 별칭 검색",
+    "searchClear": "검색어 지우기",
+    "filtersLabel": "필터",
+    "surfacesLabel": "인터페이스",
+    "platformsLabel": "플랫폼",
+    "sectionsLabel": "섹션",
+    "filterClear": "필터 지우기",
+    "vendorFilterLabel": "벤더",
+    "vendorAll": "모든 벤더",
+    "resetFilters": "필터 초기화",
+    "emptyTitle": "일치하는 에이전트가 없습니다",
+    "emptyBody": "검색어나 필터를 조정하거나 초기화하여 전체 카탈로그를 확인하세요."
+  },
+  "card": {
+    "locations_one": "설정 위치 {{count}}개",
+    "locations_other": "설정 위치 {{count}}개"
+  },
+  "agent": {
+    "backToCatalog": "카탈로그로 돌아가기",
+    "copyId": "ID 복사",
+    "vendor": "벤더",
+    "aliases": "별칭",
+    "surfaces": "인터페이스",
+    "platforms": "플랫폼",
+    "lastVerified": "최종 확인",
+    "linksTitle": "링크",
+    "precedenceLabel": "우선순위",
+    "precedenceHint": "높은 순서에서 낮은 순서로 정렬되어 있습니다. 레지스트리는 문서에 명시된 순서를 기록할 뿐 설정을 병합하지 않습니다.",
+    "sectionLinksTitle": "문서",
+    "locationsTitle": "설정 위치",
+    "pathDefault": "기본",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "기본값 사용",
+    "iconsTitle": "아이콘 변형",
+    "iconOnLight": "라이트 배경",
+    "iconOnDark": "다크 배경",
+    "iconFallback": "color로 대체됨",
+    "copyIconUrl": "SVG URL 복사",
+    "downloadIcon": "SVG 다운로드",
+    "codeTitle": "원본 데이터 및 연동",
+    "integrationTab": "연동 코드",
+    "rawJson": "원본 JSON",
+    "copyJson": "JSON 복사",
+    "downloadJson": "JSON 다운로드",
+    "openJson": "정적 JSON 열기",
+    "esmImport": "ESM 가져오기",
+    "staticFetch": "정적 HTTP fetch",
+    "copyCode": "코드 복사",
+    "schema": "Agent Schema"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "요청한 경로 또는 에이전트 ID가 존재하지 않습니다. 보관 처리되었거나 링크가 잘못되었을 수 있습니다.",
+    "backToCatalog": "카탈로그로 돌아가기"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "데스크톱",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "관리형",
+      "user": "사용자",
+      "project": "프로젝트",
+      "project_local": "프로젝트 로컬"
+    },
+    "kind": {
+      "file": "파일",
+      "directory": "디렉터리"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "공식 사이트",
+      "docs": "문서",
+      "github": "GitHub",
+      "changelog": "변경 내역",
+      "other": "기타"
+    },
+    "section": {
+      "context": "컨텍스트",
+      "mcp": "MCP",
+      "skills": "스킬",
+      "configuration": "설정"
+    }
+  }
+}

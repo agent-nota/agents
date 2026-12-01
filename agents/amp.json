@@ -1,0 +1,213 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "amp",
+  "identity": {
+    "vendor": {
+      "id": "amp-labs",
+      "name": "Amp Labs"
+    },
+    "display_name": "Amp",
+    "description": "Amp Labs' agentic development environment for the terminal, IDE, desktop, and Web.",
+    "status": "active",
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://ampcode.com/",
+      "docs": "https://ampcode.com/docs",
+      "github": "https://github.com/ampcode",
+      "other": [
+        {
+          "title": "News",
+          "url": "https://ampcode.com/news"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["ampcode"]
+  },
+  "icon": {
+    "color": "icons/amp/color.svg",
+    "light": "icons/amp/light.svg",
+    "dark": "icons/amp/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://ampcode.com/docs/customize/agents-md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Project guidance loads from AGENTS.md in the working directory, its ancestors, and subtrees; user and managed guidance files load from the Amp config and system paths.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Workspace guidance from the current directory, ancestors up to the home directory, and subtrees; AGENT.md and CLAUDE.md are fallbacks."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/amp/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal guidance in the Amp config directory."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Additional personal guidance in the user config directory."
+      },
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "/etc/ampcode/AGENTS.md",
+          "darwin": "/Library/Application Support/ampcode/AGENTS.md",
+          "win32": "%ProgramData%\\ampcode\\AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "System-wide guidance."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["managed", "project", "user"],
+    "links": {
+      "docs": "https://ampcode.com/docs/customize/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under amp.mcpServers in Amp settings files; managed settings override workspace settings, which override user settings, and skills-provided servers have the lowest precedence.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "/etc/ampcode/managed-settings.json",
+          "darwin": "/Library/Application Support/ampcode/managed-settings.json",
+          "win32": "%ProgramData%\\ampcode\\managed-settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Administrator-managed settings under the amp.mcpServers key."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".amp/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Workspace settings under amp.mcpServers; workspace servers require approval."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/amp/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User settings under amp.mcpServers."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://ampcode.com/docs/customize/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file discovered from machine-local, user, and project roots; Claude-compatible skill roots are also supported.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Machine-local agents skills root."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared user skills root."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/amp/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User skills in the Amp config directory."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project skills, also discovered through parent directories."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["managed", "project", "user"],
+    "links": {
+      "docs": "https://ampcode.com/docs/cli/settings"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Amp settings use amp.-prefixed keys in JSON or JSONC files; managed settings override workspace settings, which override user settings.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "/etc/ampcode/managed-settings.json",
+          "darwin": "/Library/Application Support/ampcode/managed-settings.json",
+          "win32": "%ProgramData%\\ampcode\\managed-settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Administrator-managed settings."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".amp/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Workspace settings; some machine-local keys are rejected here."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/amp/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User settings."
+      }
+    ]
+  }
+}

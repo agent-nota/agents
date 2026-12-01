@@ -1,0 +1,190 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "command-code",
+  "identity": {
+    "vendor": {
+      "id": "command-code",
+      "name": "Command Code"
+    },
+    "display_name": "Command Code",
+    "description": "A terminal-first AI coding agent optimized for open models, with a desktop app, IDE extensions, persistent taste learning, skills, subagents, and MCP.",
+    "status": "active",
+    "aliases": ["commandcode", "cmd", "cmdc"],
+    "surfaces": ["cli", "ide", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://commandcode.ai/",
+      "docs": "https://commandcode.ai/docs",
+      "github": "https://github.com/CommandCodeAI/command-code",
+      "changelog": "https://commandcode.ai/changelog"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/command-code/color.svg",
+    "light": "icons/command-code/light.svg",
+    "dark": "icons/command-code/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://commandcode.ai/docs/memory"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.commandcode/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal memory and preferences across all projects; supports @path imports up to five levels."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-root AGENTS.md, else .commandcode/AGENTS.md; subdirectory AGENTS.md files refine their subtree and the nearest file has final say."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://commandcode.ai/docs/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.commandcode/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User-scope mcpServers available in all projects."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-root mcpServers intended to be committed; OAuth client secrets are stripped."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.commandcode/projects/<slug>/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Private local scope for the current project, the default for cmd mcp --scope local."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://commandcode.ai/docs/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.commandcode/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global Agent Skills root; each skill is a directory with SKILL.md."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".commandcode/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project skills root; cmd skills add defaults here."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Compatibility global Agent Skills root, loaded automatically."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Compatibility project skills root, discovered up to ten levels above the working directory."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://commandcode.ai/docs/settings"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.commandcode/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User defaults across projects, merged recursively with higher-priority scalars winning."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.commandcode/config.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Legacy user preferences consulted last for model, theme, compactMode, tasteLearning, featureModels, and reasoningEffort."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".commandcode/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Shared project settings, hooks, permissions, and MCP configuration."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".commandcode/settings.local.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal project overrides and saved approvals; should be gitignored."
+      }
+    ]
+  }
+}

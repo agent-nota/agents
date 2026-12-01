@@ -1,0 +1,129 @@
+{
+  "common": {
+    "repository": "リポジトリ",
+    "agentsJson": "agents.json",
+    "schema": "Schema",
+    "copied": "コピー済み"
+  },
+  "language": {
+    "groupLabel": "言語"
+  },
+  "theme": {
+    "groupLabel": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "iconMode": {
+    "groupLabel": "アイコン",
+    "color": "カラー",
+    "adaptive": "テーマ連動"
+  },
+  "home": {
+    "title": "エージェント一覧",
+    "activeAgents_one": "有効なエージェント {{count}} 件",
+    "activeAgents_other": "有効なエージェント {{count}} 件",
+    "searchLabel": "エージェントを検索",
+    "searchPlaceholder": "名前、ID、ベンダー、別名で検索",
+    "searchClear": "検索をクリア",
+    "filtersLabel": "フィルター",
+    "surfacesLabel": "インターフェース",
+    "platformsLabel": "プラットフォーム",
+    "sectionsLabel": "セクション",
+    "filterClear": "フィルターをクリア",
+    "vendorFilterLabel": "ベンダー",
+    "vendorAll": "すべてのベンダー",
+    "resetFilters": "フィルターをリセット",
+    "emptyTitle": "一致するエージェントがありません",
+    "emptyBody": "検索語やフィルターを調整するか、リセットして全一覧を表示してください。"
+  },
+  "card": {
+    "locations_one": "設定場所 {{count}} 件",
+    "locations_other": "設定場所 {{count}} 件"
+  },
+  "agent": {
+    "backToCatalog": "一覧に戻る",
+    "copyId": "ID をコピー",
+    "vendor": "ベンダー",
+    "aliases": "別名",
+    "surfaces": "インターフェース",
+    "platforms": "プラットフォーム",
+    "lastVerified": "最終確認",
+    "linksTitle": "リンク",
+    "precedenceLabel": "優先順位",
+    "precedenceHint": "高い順に並んでいます。レジストリはドキュメントに記載された順序を記録するだけで、設定のマージは行いません。",
+    "sectionLinksTitle": "ドキュメント",
+    "locationsTitle": "設定場所",
+    "pathDefault": "デフォルト",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "デフォルトを使用",
+    "iconsTitle": "アイコンバリエーション",
+    "iconOnLight": "ライト背景",
+    "iconOnDark": "ダーク背景",
+    "iconFallback": "color にフォールバック",
+    "copyIconUrl": "SVG URL をコピー",
+    "downloadIcon": "SVG をダウンロード",
+    "codeTitle": "生データと連携",
+    "integrationTab": "連携スニペット",
+    "rawJson": "生 JSON",
+    "copyJson": "JSON をコピー",
+    "downloadJson": "JSON をダウンロード",
+    "openJson": "静的 JSON を開く",
+    "esmImport": "ESM インポート",
+    "staticFetch": "静的 HTTP fetch",
+    "copyCode": "コードをコピー",
+    "schema": "Agent Schema"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "指定されたパスまたはエージェント ID は存在しません。アーカイブ済みか、リンクが誤っている可能性があります。",
+    "backToCatalog": "一覧に戻る"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "デスクトップ",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "マネージド",
+      "user": "ユーザー",
+      "project": "プロジェクト",
+      "project_local": "プロジェクトローカル"
+    },
+    "kind": {
+      "file": "ファイル",
+      "directory": "ディレクトリ"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "公式サイト",
+      "docs": "ドキュメント",
+      "github": "GitHub",
+      "changelog": "変更履歴",
+      "other": "その他"
+    },
+    "section": {
+      "context": "コンテキスト",
+      "mcp": "MCP",
+      "skills": "スキル",
+      "configuration": "設定"
+    }
+  }
+}

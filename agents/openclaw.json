@@ -1,0 +1,156 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "openclaw",
+  "identity": {
+    "vendor": {
+      "id": "openclaw-foundation",
+      "name": "OpenClaw Foundation"
+    },
+    "display_name": "OpenClaw",
+    "description": "A self-hosted, MIT-licensed personal AI assistant and gateway that runs an agent on the user's own machine and connects it to messaging channels.",
+    "status": "active",
+    "aliases": ["open-claw"],
+    "surfaces": ["cli", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://openclaw.ai/",
+      "docs": "https://docs.openclaw.ai/",
+      "github": "https://github.com/openclaw/openclaw",
+      "changelog": "https://github.com/openclaw/openclaw/releases"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/openclaw/color.svg",
+    "light": "icons/openclaw/light.svg",
+    "dark": "icons/openclaw/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.openclaw.ai/concepts/agent-workspace"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.openclaw/workspace/AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Default agent workspace AGENTS.md, loaded at session start; the workspace can be relocated."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.openclaw/workspace"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Workspace bootstrap directory also holding SOUL.md, USER.md, IDENTITY.md, BOOT.md, and BOOTSTRAP.md."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.openclaw.ai/gateway/config-extensions"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.openclaw/openclaw.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "mcp.servers registry in the main config; JSON5 with a strict schema, supporting stdio and streamable HTTP/SSE."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.openclaw-<profile>/openclaw.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Profile-specific config when OPENCLAW_PROFILE is set."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.openclaw.ai/tools/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.openclaw/workspace/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Workspace skills with the highest precedence."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.openclaw/workspace/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project-agent compatibility skills root inside the workspace."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Personal AgentSkills root."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.openclaw/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Managed local state-directory skills root."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://docs.openclaw.ai/gateway/configuration"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.openclaw/openclaw.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Main config; JSON5 with strict unknown-key validation and hot reload."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.openclaw-<profile>/openclaw.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Profile-specific main config; OPENCLAW_CONFIG_PATH can point at a non-standard file."
+      }
+    ]
+  }
+}

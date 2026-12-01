@@ -1,0 +1,195 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "deepagents-code",
+  "identity": {
+    "vendor": {
+      "id": "langchain",
+      "name": "LangChain"
+    },
+    "display_name": "Deep Agents Code",
+    "description": "LangChain's terminal coding agent built on the Deep Agents SDK, with interactive and headless modes.",
+    "status": "active",
+    "surfaces": ["cli"],
+    "platforms": ["darwin", "linux"],
+    "links": {
+      "official": "https://github.com/langchain-ai/deepagents",
+      "docs": "https://docs.langchain.com/deepagents-code",
+      "github": "https://github.com/langchain-ai/deepagents",
+      "changelog": "https://github.com/langchain-ai/deepagents/blob/main/libs/code/CHANGELOG.md"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["dcode"]
+  },
+  "icon": {
+    "color": "icons/deepagents-code/color.svg",
+    "light": "icons/deepagents-code/light.svg",
+    "dark": "icons/deepagents-code/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.langchain.com/oss/deepagents/code/memory-and-skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Agent instructions load from the user agent profile, the project .deepagents directory, and the project root, and are appended rather than overridden.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.deepagents/<agent>/AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "User agent profile instructions; the default profile directory is agent."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".deepagents/AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Project instructions in the .deepagents directory."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Project-root instructions; all instruction sources are appended."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.langchain.com/oss/deepagents/code/mcp-tools"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcpServers in JSON files; project files override user files, and a project-root .mcp.json overrides the .deepagents file.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.deepagents/.mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "User MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".deepagents/.mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Project MCP servers under the .deepagents directory."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Claude-compatible project MCP file with the highest project precedence."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.langchain.com/oss/deepagents/code/memory-and-skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file discovered from user agent, shared user, project .deepagents, and shared project roots; later roots override earlier ones.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.deepagents/<agent>/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Skills in the user agent profile."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".deepagents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Project skills under .deepagents."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared project skills with the highest precedence."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["managed", "user"],
+    "links": {
+      "docs": "https://docs.langchain.com/oss/deepagents/code/configuration"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Configuration uses TOML profiles in the user Deep Agents home, with managed configuration taking precedence; hooks and environment files live beside it.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "/etc/dcode/managed_config.toml",
+          "darwin": "/Library/Application Support/dcode/managed_config.toml",
+          "win32": "%ProgramData%\\dcode\\managed_config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "Administrator-managed configuration."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.deepagents/config.toml"
+        },
+        "surfaces": ["cli"],
+        "description": "User configuration profiles."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.deepagents/hooks.json"
+        },
+        "surfaces": ["cli"],
+        "description": "User lifecycle hooks."
+      }
+    ]
+  }
+}

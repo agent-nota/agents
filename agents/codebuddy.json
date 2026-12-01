@@ -1,0 +1,237 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "codebuddy",
+  "identity": {
+    "vendor": {
+      "id": "tencent",
+      "name": "Tencent"
+    },
+    "display_name": "CodeBuddy",
+    "description": "Tencent's AI coding assistant delivered through the CodeBuddy Code CLI and CodeBuddy IDE.",
+    "status": "active",
+    "aliases": ["codebuddy-code", "cbc"],
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://www.codebuddy.ai/",
+      "docs": "https://cnb.cool/codebuddy/codebuddy-code/-/tree/main/docs",
+      "other": [
+        {
+          "title": "Repository",
+          "url": "https://cnb.cool/codebuddy/codebuddy-code"
+        },
+        {
+          "title": "Changelog",
+          "url": "https://cnb.cool/codebuddy/codebuddy-code/-/blob/main/CHANGELOG.md"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/codebuddy/color.svg",
+    "light": "icons/codebuddy/light.svg",
+    "dark": "icons/codebuddy/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://cnb.cool/codebuddy/codebuddy-code/-/blob/main/docs/codebuddy-dir.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.codebuddy/CODEBUDDY.md"
+        },
+        "surfaces": ["cli"],
+        "description": "User-level memory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.codebuddy/rules"
+        },
+        "surfaces": ["cli"],
+        "description": "User rule files loaded recursively from markdown files."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CODEBUDDY.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Project-root memory, documented as equivalent to .codebuddy/CODEBUDDY.md."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".codebuddy/CODEBUDDY.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Project memory inside the config folder."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".codebuddy/rules"
+        },
+        "surfaces": ["cli"],
+        "description": "Project rule files loaded recursively from markdown files."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CODEBUDDY.local.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Local project memory excluded from version control."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://cnb.cool/codebuddy/codebuddy-code/-/blob/main/docs/mcp.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.codebuddy/.mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Recommended user-level MCP file."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.codebuddy/mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Deprecated user-level MCP file."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.codebuddy.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Legacy user-level MCP file."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Recommended project-level MCP file at the project root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Deprecated project-level MCP file."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.codebuddy.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Per-workspace servers under projects.<workspace_path>.mcpServers."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://cnb.cool/codebuddy/codebuddy-code/-/blob/main/docs/skills.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.codebuddy/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "User skills, each with a SKILL.md file."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".codebuddy/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Project skills, each with a SKILL.md file."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://cnb.cool/codebuddy/codebuddy-code/-/blob/main/docs/settings.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.codebuddy/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Personal settings for all projects."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".codebuddy/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared, committed project settings."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".codebuddy/settings.local.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Personal, gitignored project overrides."
+      }
+    ]
+  }
+}

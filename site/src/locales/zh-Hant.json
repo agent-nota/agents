@@ -1,0 +1,129 @@
+{
+  "common": {
+    "repository": "儲存庫",
+    "agentsJson": "agents.json",
+    "schema": "Schema",
+    "copied": "已複製"
+  },
+  "language": {
+    "groupLabel": "語言"
+  },
+  "theme": {
+    "groupLabel": "主題",
+    "light": "淺色",
+    "dark": "深色",
+    "system": "跟隨系統"
+  },
+  "iconMode": {
+    "groupLabel": "圖示",
+    "color": "彩色",
+    "adaptive": "跟隨主題"
+  },
+  "home": {
+    "title": "Agent 目錄",
+    "activeAgents_one": "{{count}} 個 Agent",
+    "activeAgents_other": "{{count}} 個 Agent",
+    "searchLabel": "搜尋 Agent",
+    "searchPlaceholder": "搜尋名稱、識別碼、廠商或別名",
+    "searchClear": "清除搜尋",
+    "filtersLabel": "篩選",
+    "surfacesLabel": "介面",
+    "platformsLabel": "平台",
+    "sectionsLabel": "設定分區",
+    "filterClear": "清除篩選",
+    "vendorFilterLabel": "廠商",
+    "vendorAll": "全部廠商",
+    "resetFilters": "重設篩選",
+    "emptyTitle": "沒有符合的 Agent",
+    "emptyBody": "調整搜尋關鍵字或篩選條件，或直接重設以瀏覽完整目錄。"
+  },
+  "card": {
+    "locations_one": "{{count}} 個設定位置",
+    "locations_other": "{{count}} 個設定位置"
+  },
+  "agent": {
+    "backToCatalog": "返回目錄",
+    "copyId": "複製識別碼",
+    "vendor": "廠商",
+    "aliases": "別名",
+    "surfaces": "介面",
+    "platforms": "平台",
+    "lastVerified": "最後核實",
+    "linksTitle": "連結",
+    "precedenceLabel": "優先順序",
+    "precedenceHint": "由高至低排列。註冊表只記錄文件記載的順序，不負責合併設定。",
+    "sectionLinksTitle": "文件",
+    "locationsTitle": "設定位置",
+    "pathDefault": "預設",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "使用預設值",
+    "iconsTitle": "圖示變體",
+    "iconOnLight": "淺色底板",
+    "iconOnDark": "深色底板",
+    "iconFallback": "回退自 color",
+    "copyIconUrl": "複製 SVG 網址",
+    "downloadIcon": "下載 SVG",
+    "codeTitle": "原始資料與整合",
+    "integrationTab": "整合程式碼",
+    "rawJson": "原始 JSON",
+    "copyJson": "複製 JSON",
+    "downloadJson": "下載 JSON",
+    "openJson": "開啟靜態 JSON",
+    "esmImport": "ESM 匯入",
+    "staticFetch": "靜態 HTTP fetch",
+    "copyCode": "複製程式碼",
+    "schema": "Agent Schema"
+  },
+  "notFound": {
+    "title": "頁面不存在",
+    "description": "你存取的路徑或 Agent 識別碼不存在，可能已被歸檔或連結有誤。",
+    "backToCatalog": "返回目錄"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "桌面",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "託管",
+      "user": "使用者",
+      "project": "專案",
+      "project_local": "專案本機"
+    },
+    "kind": {
+      "file": "檔案",
+      "directory": "目錄"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "官網",
+      "docs": "文件",
+      "github": "GitHub",
+      "changelog": "更新日誌",
+      "other": "其他"
+    },
+    "section": {
+      "context": "上下文",
+      "mcp": "MCP",
+      "skills": "技能",
+      "configuration": "設定"
+    }
+  }
+}

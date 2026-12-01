@@ -1,0 +1,171 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "mimo-code",
+  "identity": {
+    "vendor": {
+      "id": "xiaomi",
+      "name": "Xiaomi"
+    },
+    "display_name": "MiMo Code",
+    "description": "Xiaomi's open-source terminal coding agent, built as a fork of OpenCode.",
+    "status": "active",
+    "aliases": ["mimo"],
+    "surfaces": ["cli"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://mimo.xiaomi.com/coder",
+      "docs": "https://mimo.xiaomi.com/mimocode/start",
+      "github": "https://github.com/XiaomiMiMo/MiMo-Code",
+      "changelog": "https://github.com/XiaomiMiMo/MiMo-Code/releases"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/mimo-code/color.svg",
+    "light": "icons/mimo-code/light.svg",
+    "dark": "icons/mimo-code/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://mimo.xiaomi.com/mimocode/rules"
+    },
+    "last_verified": "2026-12-01",
+    "description": "User AGENTS.md applies to all sessions, while project AGENTS.md applies to its directory and subdirectories; CLAUDE.md is a fallback and instructions arrays add globbed or remote rules.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/mimocode/AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "User-global instructions; ~/.claude/CLAUDE.md is a fallback."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Project instructions for the directory and its subdirectories; CLAUDE.md is a fallback."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://mimo.xiaomi.com/mimocode/mcp-servers"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under the top-level mcp key in mimocode JSON configuration; there is no separate MCP file.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/mimocode/mimocode.jsonc"
+        },
+        "surfaces": ["cli"],
+        "description": "User MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".mimocode/mimocode.jsonc"
+        },
+        "surfaces": ["cli"],
+        "description": "Project MCP servers; global and project precedence is not documented."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://mimo.xiaomi.com/mimocode/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; project and user roots load with shared compatibility roots, and the last loaded skill wins on duplicate names.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/mimocode/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "User skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".mimocode/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared project skills; can be disabled with MIMOCODE_DISABLE_AGENTS_SKILLS."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://mimo.xiaomi.com/mimocode/config-files"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MiMo Code uses JSONC or JSON configuration, merging global files in order and project files from parent to current; the TUI keeps a separate user configuration.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/mimocode/mimocode.jsonc"
+        },
+        "surfaces": ["cli"],
+        "description": "User configuration; config.json and mimocode.json are lower-precedence aliases."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".mimocode/mimocode.jsonc"
+        },
+        "surfaces": ["cli"],
+        "description": "Project configuration, searched from the current directory to the worktree root."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.config/mimocode/tui.json"
+        },
+        "surfaces": ["cli"],
+        "description": "User TUI configuration; TUI keys in the main config are ignored."
+      }
+    ]
+  }
+}

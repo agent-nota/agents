@@ -1,0 +1,143 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "workbuddy",
+  "identity": {
+    "vendor": {
+      "id": "tencent",
+      "name": "Tencent"
+    },
+    "display_name": "WorkBuddy",
+    "description": "Tencent's AI agent workspace for everyday office work, with desktop, web, IDE, and CLI surfaces, connectors, skills, and personalization.",
+    "status": "active",
+    "aliases": ["workbuddy-ai", "workbuddy-cn"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "win32"],
+    "links": {
+      "official": "https://www.workbuddy.ai/",
+      "docs": "https://www.workbuddy.cn/docs/workbuddy/",
+      "changelog": "https://www.workbuddy.cn/docs/workbuddy/Changelog",
+      "other": [
+        {
+          "title": "China site",
+          "url": "https://www.workbuddy.cn/"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/workbuddy/color.svg",
+    "light": "icons/workbuddy/light.svg",
+    "dark": "icons/workbuddy/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Setting"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.workbuddy/app/app-config.json"
+        },
+        "surfaces": ["desktop"],
+        "description": "Custom instructions live under personalization.customPrompt. Official docs describe the personalization UI rather than this file."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.workbuddy-ai/app/app-config.json"
+        },
+        "surfaces": ["desktop"],
+        "description": "Same personalization store for the international WorkBuddy AI build."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.workbuddy/mcp.json"
+        },
+        "surfaces": ["desktop"],
+        "description": "Custom connectors (MCP servers) under mcpServers; WorkBuddy enables one after approval. Official docs describe the Connector UI."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.workbuddy-ai/mcp.json"
+        },
+        "surfaces": ["desktop"],
+        "description": "Connector configuration for the international WorkBuddy AI build."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.workbuddy/skills"
+        },
+        "surfaces": ["desktop"],
+        "description": "Installed Agent Skills; Skills Market copies skills into this directory. Official docs describe the Skills UI."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.workbuddy-ai/skills"
+        },
+        "surfaces": ["desktop"],
+        "description": "Skills directory for the international WorkBuddy AI build."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Setting"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.workbuddy/models.json"
+        },
+        "surfaces": ["desktop"],
+        "description": "Custom model entries exposed in the WorkBuddy model picker. Official docs describe model configuration through the Settings UI."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.workbuddy-ai/models.json"
+        },
+        "surfaces": ["desktop"],
+        "description": "Model configuration for the international WorkBuddy AI build."
+      }
+    ]
+  }
+}

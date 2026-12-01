@@ -1,0 +1,182 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "codewhale",
+  "identity": {
+    "vendor": {
+      "id": "codewhale-hq",
+      "name": "Codewhale"
+    },
+    "display_name": "Codewhale",
+    "description": "Open-source Rust coding agent for the terminal, Web UI, and ACP-compatible editors.",
+    "status": "active",
+    "surfaces": ["cli", "ide", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://codewhale.net",
+      "docs": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/README.md",
+      "github": "https://github.com/codewhale-hq/Codewhale",
+      "changelog": "https://github.com/codewhale-hq/Codewhale/blob/main/CHANGELOG.md"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["deepseek-tui"]
+  },
+  "icon": {
+    "color": "icons/codewhale/color.svg",
+    "light": "icons/codewhale/light.svg",
+    "dark": "icons/codewhale/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/CONFIGURATION.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Project AGENTS.md files load from the repository root to the workspace, with the nearest file winning; the user-global file is prepended.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.codewhale/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "User-global instructions; shared and legacy agent roots are fallbacks."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Per-directory project instructions from the repository root to the workspace; the nearest file wins."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".codewhale/rules"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Project rule files; Claude-compatible rule directories are also read."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/MCP.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared in JSON files with a servers or mcpServers map; project servers require workspace trust and content approval.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.codewhale/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "User MCP servers; a legacy DeepSeek path is used only when this file is absent."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".codewhale/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Workspace MCP servers, loaded after workspace trust and approval."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/SKILLS.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; Codewhale-owned roots are writable, and shared agents and Claude skill roots are read-only compatibility sources.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.codewhale/skills"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "User skills in the Codewhale home."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Shared user skills, read before Claude and legacy roots."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".codewhale/skills"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Project skills, ranked before shared project roots."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Shared project skills; workspace trust is required."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://github.com/codewhale-hq/Codewhale/blob/main/docs/CONFIGURATION.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Codewhale uses TOML configuration; the user config outranks the narrow project overlay, which can tighten but not widen user policy.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.codewhale/config.toml"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "User configuration; a legacy DeepSeek config is a fallback."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.codewhale/settings.toml"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "User settings."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".codewhale/config.toml"
+        },
+        "surfaces": ["cli", "ide", "web"],
+        "description": "Narrow project overlay for model, approval, sandbox, and instruction policy."
+      }
+    ]
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "devin",
+  "identity": {
+    "vendor": {
+      "id": "cognition",
+      "name": "Cognition AI"
+    },
+    "display_name": "Devin",
+    "description": "Cognition's coding agent spanning Devin CLI, Devin Desktop, and cloud tasks, with rules, MCP servers, skills, and project configuration.",
+    "status": "active",
+    "aliases": ["devin-cli", "devin-desktop"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://devin.ai/",
+      "docs": "https://docs.devin.ai/",
+      "changelog": "https://docs.devin.ai/cli/changelog/stable.md",
+      "other": [
+        {
+          "title": "Devin CLI docs",
+          "url": "https://docs.devin.ai/cli"
+        },
+        {
+          "title": "Devin Desktop docs",
+          "url": "https://docs.devin.ai/desktop"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/devin/color.svg",
+    "light": "icons/devin/light.svg",
+    "dark": "icons/devin/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.devin.ai/cli/extensibility/rules.md",
+      "other": [
+        {
+          "title": "Devin Desktop rules",
+          "url": "https://docs.devin.ai/desktop/cascade/memories"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/devin/AGENTS.md",
+          "win32": "%APPDATA%\\devin\\AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Global CLI rules; AGENT.md is also accepted in the same directory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.devin/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User rule files shared by the CLI and Devin Desktop."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.devin/global_rules.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User global rules file."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project rules at the repository root or in subdirectories; the CLI also accepts AGENT.md and CLAUDE.md."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".devin/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project rule files with optional trigger and globs frontmatter."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".devin/global_rules.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project-wide single rule file."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.local.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal project rules kept out of version control."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENT.md"
+        },
+        "surfaces": ["ide", "desktop"],
+        "description": "Legacy singular always-on instructions in Devin Desktop."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.devin.ai/cli/extensibility/mcp/configuration.md",
+      "other": [
+        {
+          "title": "Devin Desktop MCP",
+          "url": "https://docs.devin.ai/desktop/cascade/mcp"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/devin/mcp_config.json",
+          "win32": "%APPDATA%\\devin\\mcp_config.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User servers under mcpServers, shared by the CLI and Devin Desktop."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".devin/mcp_config.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Shared project servers checked into version control."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".devin/mcp_config.local.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Private gitignored servers; the default destination for devin mcp add."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://docs.devin.ai/cli/extensibility/skills/overview.md",
+      "other": [
+        {
+          "title": "Devin Desktop customizations",
+          "url": "https://docs.devin.ai/desktop/devin-local/customizations"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/devin/skills",
+          "win32": "%APPDATA%\\devin\\skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Global skills, each with a SKILL.md file."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Shared global agent skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".devin/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Project skills checked into the repository."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://docs.devin.ai/cli/reference/configuration/config-file.md",
+      "other": [
+        {
+          "title": "Devin Desktop settings",
+          "url": "https://docs.devin.ai/desktop/devin-desktop-faq"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/devin/config.json",
+          "win32": "%APPDATA%\\devin\\config.json"
+        },
+        "surfaces": ["cli"],
+        "description": "CLI user configuration for model, permissions, sandbox, and proxy; comments are supported."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".devin/config.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Committed CLI project settings; only permissions, read_config_from, and hooks apply."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".devin/config.local.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Gitignored CLI project overrides."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.config/Devin/User/settings.json",
+          "darwin": "~/Library/Application Support/Devin/User/settings.json",
+          "win32": "%APPDATA%\\Devin\\User\\settings.json"
+        },
+        "surfaces": ["ide", "desktop"],
+        "description": "Devin Desktop user IDE settings."
+      },
+      {
+        "scope": "managed",
+        "kind": "directory",
+        "paths": {
+          "default": "/etc/devin",
+          "darwin": "/Library/Application Support/Devin",
+          "win32": "C:\\ProgramData\\Devin"
+        },
+        "surfaces": ["ide", "desktop"],
+        "description": "System-wide Devin Desktop configuration directory."
+      }
+    ]
+  }
+}

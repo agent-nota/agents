@@ -1,0 +1,190 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "zcode",
+  "identity": {
+    "vendor": {
+      "id": "zai",
+      "name": "Z.ai"
+    },
+    "display_name": "ZCode",
+    "description": "Z.ai's coding agent harness, available as a desktop app, Web UI, and terminal agent.",
+    "status": "active",
+    "surfaces": ["cli", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://zcode.z.ai/",
+      "docs": "https://zcode.z.ai/en/docs",
+      "github": "https://github.com/zai-org/ZCode",
+      "changelog": "https://zcode.z.ai/en/changelog"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/zcode/color.svg",
+    "light": "icons/zcode/light.svg",
+    "dark": "icons/zcode/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://zcode.z.ai/en/docs/agents"
+    },
+    "last_verified": "2026-12-01",
+    "description": "AGENTS.md instructions load user-global content first, then the workspace root file; ZCode does not scan nested directories or expand imports.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.zcode/AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User-global instructions loaded before workspace content."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Workspace root instructions; nested directories are not scanned and imports are not expanded."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://zcode.z.ai/en/docs/mcp-services"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcp.servers in ZCode JSON config; workspace definitions override user definitions, and a populated .zcode file takes precedence over .agents/mcp.json in the same scope.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.zcode/cli/config.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User-scope MCP servers under mcp.servers."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.agents/mcp.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared compatibility file read when the user .zcode config declares no MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".zcode/config.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Workspace MCP servers; workspace definitions override user definitions."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".agents/mcp.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared compatibility file read when the workspace .zcode config declares no MCP servers."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://zcode.z.ai/en/docs/skill"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directory bundles with a SKILL.md file; user and project roots both load, and workspace roots are read from the working directory up to the worktree root.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.zcode/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User skills in the ZCode home."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared user skills read alongside ~/.zcode/skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".zcode/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Project skills read from the working directory to the worktree root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Shared project skills read at the same workspace levels."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://zcode.z.ai/en/docs/configuration"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Model providers live in a user-level provider_config.json; general settings, hooks, and MCP servers live in ZCode JSON config files.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.zcode/v2/provider_config.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User model-provider channels and per-model settings; may contain API keys."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.zcode/cli/config.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "User settings for hooks, plugins, and MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".zcode/config.json"
+        },
+        "surfaces": ["cli", "desktop", "web"],
+        "description": "Workspace settings and MCP servers."
+      }
+    ]
+  }
+}

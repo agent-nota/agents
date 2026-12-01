@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merged Dataset",
+  "description": "Direct map of AI Agents keyed by Agent identifier.",
+  "type": "object",
+  "required": ["$schema"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "patternProperties": {
+    "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$": {
+      "$ref": "./agent.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

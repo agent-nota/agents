@@ -1,0 +1,214 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "junie",
+  "identity": {
+    "vendor": {
+      "id": "jetbrains",
+      "name": "JetBrains"
+    },
+    "display_name": "Junie",
+    "description": "JetBrains' coding agent for the terminal, JetBrains IDEs, and CI, now delivered through the Air platform.",
+    "status": "active",
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://junie.jetbrains.com/",
+      "docs": "https://junie.jetbrains.com/docs/",
+      "github": "https://github.com/JetBrains/junie",
+      "changelog": "https://github.com/JetBrains/junie/releases"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["jetbrains-junie"]
+  },
+  "icon": {
+    "color": "icons/junie/color.svg",
+    "light": "icons/junie/light.svg",
+    "dark": "icons/junie/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://junie.jetbrains.com/docs/guidelines-and-memory.html"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Project guidance prefers .junie/AGENTS.md and otherwise combines root AGENTS.md with the Junie playbook and rules; user guidance loads from the Junie home and project guidance wins conflicts.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.junie/AGENTS.md",
+          "win32": "%USERPROFILE%\\.junie\\AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User-global guidance shared across projects."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".junie/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Preferred project guidance; when present it is used exclusively."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Root fallback guidance, combined with the playbook and rules when .junie/AGENTS.md is absent."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".junie/rules"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project rule files applied alongside root guidance."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcpServers in JSON files; project and user precedence is not documented, and Air uses a separate shared MCP file.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.junie/mcp/mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".junie/mcp/mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project MCP servers that can be committed with the repository."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.jetbrains/mcp/mcp.json"
+        },
+        "surfaces": ["ide"],
+        "description": "Air shared HTTP MCP servers, separate from Junie-only configuration."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://junie.jetbrains.com/docs/agent-skills.html"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; project skills take precedence over same-name user skills, and shared agents roots are also read.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.junie/skills",
+          "win32": "%USERPROFILE%\\.junie\\skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".junie/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project skills, ranked above user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared project skills in trusted projects."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://junie.jetbrains.com/docs/junie-cli-configuration.html"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Junie reads JSON configuration from a user file and a trusted project file; project configuration overrides user configuration, while settings.json is a separate channel.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.junie/config.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User configuration for models, providers, hooks, and guidance locations."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".junie/config.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project configuration, loaded only in a trusted project."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.junie/allowlist.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Approved and restricted command patterns."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.junie/sandbox.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Global sandbox policy; project-level sandbox files are ignored."
+      }
+    ]
+  }
+}

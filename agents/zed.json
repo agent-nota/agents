@@ -1,0 +1,132 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "zed",
+  "identity": {
+    "vendor": {
+      "id": "zed-industries",
+      "name": "Zed Industries"
+    },
+    "display_name": "Zed",
+    "description": "Zed Industries' high-performance collaborative code editor with a built-in agent panel that supports MCP context servers, Agent Skills, and AGENTS.md instructions.",
+    "status": "active",
+    "aliases": ["zed-editor"],
+    "surfaces": ["cli", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://zed.dev/",
+      "docs": "https://zed.dev/docs",
+      "github": "https://github.com/zed-industries/zed",
+      "changelog": "https://zed.dev/releases/stable"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/zed/color.svg",
+    "light": "icons/zed/light.svg",
+    "dark": "icons/zed/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://zed.dev/docs/ai/instructions"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/zed/AGENTS.md",
+          "win32": "%APPDATA%\\Zed\\AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Personal AGENTS.md for every project opened with the Zed Agent."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "First matching project instruction file in order: .rules, .cursorrules, .clinerules, .github/copilot-instructions.md, AGENT.md, AGENTS.md, CLAUDE.md, GEMINI.md."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://zed.dev/docs/ai/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/zed/settings.json"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Top-level context_servers object in user settings; local servers use command/args/env and remote servers use url/headers."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://zed.dev/docs/ai/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Global Agent Skills root; skills must be direct children."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Project-local skills root, loaded only from trusted worktrees."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://zed.dev/docs/configuring-zed"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/zed/settings.json"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "User settings; Zed uses ~/.config on macOS as well as Linux."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": ".zed/settings.json"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Project settings, merged over user settings."
+      }
+    ]
+  }
+}

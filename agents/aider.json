@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "aider",
+  "identity": {
+    "vendor": {
+      "id": "aider-ai",
+      "name": "Aider AI"
+    },
+    "display_name": "Aider",
+    "description": "Open-source terminal pair-programming agent with repository-aware editing and editor integration.",
+    "status": "active",
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://aider.chat/",
+      "docs": "https://aider.chat/docs/",
+      "github": "https://github.com/Aider-AI/aider",
+      "changelog": "https://aider.chat/HISTORY.html"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["aider-chat"]
+  },
+  "icon": {
+    "color": "icons/aider/color.svg",
+    "light": "icons/aider/light.svg",
+    "dark": "icons/aider/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://aider.chat/docs/usage/conventions.html"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Aider has no auto-discovered instruction filename; CONVENTIONS.md at the repository root is the documented convention and is loaded explicitly or through read: config.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CONVENTIONS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Repository conventions, loaded with /read, --read, or read: in .aider.conf.yml."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://aider.chat/docs/config/aider_conf.html"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Aider loads YAML configuration from the home directory, the git repository root, and the current directory in that order; later files take priority.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.aider.conf.yml"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User configuration."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": ".aider.conf.yml"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Repository and working-directory configuration; the file loaded last wins."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "text",
+        "paths": {
+          "default": ".aiderignore"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Repository ignore file used by Aider's file discovery."
+      }
+    ]
+  }
+}

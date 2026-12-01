@@ -1,0 +1,137 @@
+{
+  "common": {
+    "repository": "المستودع",
+    "agentsJson": "agents.json",
+    "schema": "المخطط",
+    "copied": "تم النسخ"
+  },
+  "language": {
+    "groupLabel": "اللغة"
+  },
+  "theme": {
+    "groupLabel": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "iconMode": {
+    "groupLabel": "الأيقونات",
+    "color": "ملوّنة",
+    "adaptive": "متكيّفة"
+  },
+  "home": {
+    "title": "دليل الوكلاء",
+    "activeAgents_zero": "{{count}} وكيل نشط",
+    "activeAgents_one": "{{count}} وكيل نشط",
+    "activeAgents_two": "وكيلان نشطان ({{count}})",
+    "activeAgents_few": "{{count}} وكلاء نشطين",
+    "activeAgents_many": "{{count}} وكيلًا نشطًا",
+    "activeAgents_other": "{{count}} وكيل نشط",
+    "searchLabel": "البحث عن الوكلاء",
+    "searchPlaceholder": "ابحث بالاسم أو المعرّف أو المورّد أو الاسم البديل",
+    "searchClear": "مسح البحث",
+    "filtersLabel": "الفلاتر",
+    "surfacesLabel": "الواجهات",
+    "platformsLabel": "المنصّات",
+    "sectionsLabel": "الأقسام",
+    "filterClear": "مسح الفلاتر",
+    "vendorFilterLabel": "المورّد",
+    "vendorAll": "جميع المورّدين",
+    "resetFilters": "إعادة تعيين الفلاتر",
+    "emptyTitle": "لا يوجد وكلاء مطابقون",
+    "emptyBody": "عدّل البحث أو الفلاتر، أو أعد تعيينها لتصفّح الدليل بالكامل."
+  },
+  "card": {
+    "locations_zero": "{{count}} موقع",
+    "locations_one": "{{count}} موقع",
+    "locations_two": "موقعان ({{count}})",
+    "locations_few": "{{count}} مواقع",
+    "locations_many": "{{count}} موقعًا",
+    "locations_other": "{{count}} موقع"
+  },
+  "agent": {
+    "backToCatalog": "العودة إلى الدليل",
+    "copyId": "نسخ المعرّف",
+    "vendor": "المورّد",
+    "aliases": "الأسماء البديلة",
+    "surfaces": "الواجهات",
+    "platforms": "المنصّات",
+    "lastVerified": "آخر تحقق",
+    "linksTitle": "الروابط",
+    "precedenceLabel": "الأولوية",
+    "precedenceHint": "مرتّبة من الأعلى إلى الأدنى. يسجّل السجل الترتيب الوارد في التوثيق ولا يدمج الإعدادات.",
+    "sectionLinksTitle": "التوثيق",
+    "locationsTitle": "المواقع",
+    "pathDefault": "افتراضي",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "يستخدم القيمة الافتراضية",
+    "iconsTitle": "أشكال الأيقونات",
+    "iconOnLight": "على خلفية فاتحة",
+    "iconOnDark": "على خلفية داكنة",
+    "iconFallback": "احتياطي من color",
+    "copyIconUrl": "نسخ رابط SVG",
+    "downloadIcon": "تنزيل SVG",
+    "codeTitle": "البيانات الخام والتكامل",
+    "integrationTab": "مقتطفات التكامل",
+    "rawJson": "JSON خام",
+    "copyJson": "نسخ JSON",
+    "downloadJson": "تنزيل JSON",
+    "openJson": "فتح JSON الثابت",
+    "esmImport": "استيراد ESM",
+    "staticFetch": "جلب HTTP ثابت",
+    "copyCode": "نسخ الكود",
+    "schema": "مخطط Agent"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "المسار أو معرّف الوكيل غير موجود. قد يكون مؤرشفًا أو قد يكون الرابط غير صحيح.",
+    "backToCatalog": "العودة إلى الدليل"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "سطح المكتب",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "مُدار",
+      "user": "المستخدم",
+      "project": "المشروع",
+      "project_local": "محلي للمشروع"
+    },
+    "kind": {
+      "file": "ملف",
+      "directory": "دليل"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "الموقع الرسمي",
+      "docs": "التوثيق",
+      "github": "GitHub",
+      "changelog": "سجل التغييرات",
+      "other": "أخرى"
+    },
+    "section": {
+      "context": "السياق",
+      "mcp": "MCP",
+      "skills": "المهارات",
+      "configuration": "الإعدادات"
+    }
+  }
+}

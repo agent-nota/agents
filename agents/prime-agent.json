@@ -1,0 +1,133 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "prime-agent",
+  "identity": {
+    "vendor": {
+      "id": "prime-intellect",
+      "name": "Prime Intellect"
+    },
+    "display_name": "Prime Agent",
+    "description": "Self-improving RLM coding agent for long-running autonomous tasks, with terminal and ACP editor surfaces.",
+    "status": "active",
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://www.primeintellect.ai",
+      "docs": "https://github.com/PrimeIntellect-ai/prime-agent/blob/main/README.md",
+      "github": "https://github.com/PrimeIntellect-ai/prime-agent",
+      "changelog": "https://github.com/PrimeIntellect-ai/prime-agent/blob/main/CHANGELOG.md"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/prime-agent/color.svg",
+    "light": "icons/prime-agent/light.svg",
+    "dark": "icons/prime-agent/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://github.com/PrimeIntellect-ai/prime-agent/blob/main/crates/pa-core/src/resources/mod.rs"
+    },
+    "last_verified": "2026-12-01",
+    "description": "The user agent directory and each directory from the working directory upward contribute AGENTS.md or CLAUDE.md; all files are combined.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.prime/agent/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User instructions in the agent directory; CLAUDE.md is an alternative name."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project instructions found from the working directory upward; CLAUDE.md is an alternative name."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://github.com/PrimeIntellect-ai/prime-agent/blob/main/docs/google-workspace-mcp.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are configured under mcpServers in the user settings file; project settings cannot add MCP servers.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.prime/agent/settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User MCP servers."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/PrimeIntellect-ai/prime-agent/blob/main/skills/skill-creator/SKILL.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; explicit paths and settings outrank project skills, which outrank global and packaged skills.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.prime/agent/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".prime/agent/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project skills, ranked above user and packaged skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/PrimeIntellect-ai/prime-agent/blob/main/crates/pa-core/src/settings/storage.rs"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Settings are JSON in the user agent directory and a project .prime/agent directory; project settings deep-merge over user settings and runtime flags apply last.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.prime/agent/settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User settings."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".prime/agent/settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project settings, deep-merged over user settings."
+      }
+    ]
+  }
+}

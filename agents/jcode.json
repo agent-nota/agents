@@ -1,0 +1,122 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "jcode",
+  "identity": {
+    "vendor": {
+      "id": "jcode",
+      "name": "jcode"
+    },
+    "display_name": "jcode",
+    "description": "Rust terminal coding agent optimized for many parallel sessions, with a desktop app.",
+    "status": "active",
+    "surfaces": ["cli", "desktop"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://jcode.sh",
+      "docs": "https://jcode.sh/docs",
+      "github": "https://github.com/1jehuang/jcode",
+      "changelog": "https://github.com/1jehuang/jcode/tree/master/changelog"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/jcode/color.svg",
+    "light": "icons/jcode/light.svg",
+    "dark": "icons/jcode/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://jcode.sh/docs"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Project AGENTS.md and the user home AGENTS.md both load, along with optional prompt-overlay and preferred-tools files.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "User-global instructions."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Project instructions."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://jcode.sh/docs"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcpServers in JSON files; only stdio servers are supported, and Claude-compatible files are also read.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.jcode/mcp.json"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "User MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".jcode/mcp.json"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "Project MCP servers."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://jcode.sh/docs"
+    },
+    "last_verified": "2026-12-01",
+    "description": "User skills live in the jcode home; Claude Code plugin skills are also supported.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.jcode/skills"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "User skills, each with a SKILL.md file."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://jcode.sh/docs"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Configuration is TOML in the jcode home, covering providers, display, features, keybindings, agents, hooks, and notifications.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.jcode/config.toml"
+        },
+        "surfaces": ["cli", "desktop"],
+        "description": "User configuration; JCODE_HOME relocates the directory."
+      }
+    ]
+  }
+}

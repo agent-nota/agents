@@ -1,0 +1,159 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "continue",
+  "identity": {
+    "vendor": {
+      "id": "continue",
+      "name": "Continue"
+    },
+    "display_name": "Continue",
+    "description": "Open-source coding agent for VS Code, JetBrains, and the terminal; the project joined Cursor and its repository is no longer actively maintained.",
+    "status": "discontinued",
+    "aliases": ["cn"],
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://continue.dev/",
+      "docs": "https://docs.continue.dev/",
+      "github": "https://github.com/continuedev/continue",
+      "changelog": "https://github.com/continuedev/continue/releases"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/continue/color.svg",
+    "light": "icons/continue/light.svg",
+    "dark": "icons/continue/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.continue.dev/customize/deep-dives/rules"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Rules load from a workspace agent file, project and user .continue/rules directories; the workspace agent file is the first existing AGENTS.md, AGENT.md, or CLAUDE.md.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "First-choice workspace agent file, applied to every request."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENT.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Fallback workspace agent file used when AGENTS.md is absent."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Fallback workspace agent file used when AGENTS.md and AGENT.md are absent."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".continue/rules"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Workspace rule files; markdown files load in lexicographical order."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.continue/rules"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User-global rules loaded alongside workspace rules."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.continue.dev/customize/deep-dives/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared as YAML or JSON files in .continue/mcpServers directories; workspace and user directories are both scanned.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".continue/mcpServers"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Workspace MCP server files."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.continue/mcpServers"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User-global MCP server files."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://docs.continue.dev/customize/deep-dives/configuration"
+    },
+    "last_verified": "2026-12-01",
+    "description": "User configuration is a YAML file in the Continue home; workspace .continuerc.json provides workspace-level overrides, and reusable prompts live in .continue/prompts directories.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.continue/config.yaml"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User models, context providers, MCP servers, rules, and prompts."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".continuerc.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Workspace-level configuration merged over the user configuration."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.continue/prompts"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User-global reusable prompt files."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".continue/prompts"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Workspace reusable prompt files."
+      }
+    ]
+  }
+}

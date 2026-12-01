@@ -1,0 +1,150 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "kimi-code",
+  "identity": {
+    "vendor": {
+      "id": "moonshot",
+      "name": "Moonshot AI"
+    },
+    "display_name": "Kimi Code",
+    "description": "Moonshot AI's terminal-first AI coding agent, also delivered as a desktop app, browser client, and IDE integration.",
+    "status": "active",
+    "aliases": ["kimi", "kimi-code-cli", "kimi-cli"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://www.kimi.com/code/",
+      "docs": "https://moonshotai.github.io/kimi-code/en/",
+      "github": "https://github.com/MoonshotAI/kimi-code",
+      "changelog": "https://moonshotai.github.io/kimi-code/en/release-notes/changelog.html"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/kimi-code/color.svg",
+    "light": "icons/kimi-code/light.svg",
+    "dark": "icons/kimi-code/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://moonshotai.github.io/kimi-code/en/configuration/data-locations.html"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.kimi-code/AGENTS.md",
+          "win32": "%USERPROFILE%\\.kimi-code\\AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Global instructions at the Kimi Code data root; KIMI_CODE_HOME relocates the root."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://moonshotai.github.io/kimi-code/en/customization/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.kimi-code/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User-level mcpServers; KIMI_CODE_HOME relocates the file."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".kimi-code/mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project servers, loaded only after the workspace is trusted."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://moonshotai.github.io/kimi-code/en/customization/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.kimi-code/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Kimi Code user skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared personal skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".kimi-code/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project skills, resolved from the nearest ancestor containing .git."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://moonshotai.github.io/kimi-code/en/configuration/config-files"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.kimi-code/config.toml",
+          "win32": "%USERPROFILE%\\.kimi-code\\config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Main configuration for models, providers, thinking, and the secondary model; KIMI_CODE_HOME relocates the root."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": ".kimi-code/local.toml"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project-local configuration and permission rules, applied only in a trusted workspace."
+      }
+    ]
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "crush",
+  "identity": {
+    "vendor": {
+      "id": "charm",
+      "name": "Charm"
+    },
+    "display_name": "Crush",
+    "description": "Charm's terminal-based agentic coding assistant with multi-provider models, LSP-aware context, MCP servers, and reusable skills.",
+    "status": "active",
+    "aliases": ["charm-crush"],
+    "surfaces": ["cli"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://charm.land/crush",
+      "docs": "https://github.com/charmbracelet/crush/blob/main/docs/config/README.md",
+      "github": "https://github.com/charmbracelet/crush",
+      "changelog": "https://github.com/charmbracelet/crush/releases"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/crush/color.svg",
+    "light": "icons/crush/light.svg",
+    "dark": "icons/crush/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://github.com/charmbracelet/crush#readme"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/crush/CRUSH.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Crush-specific cross-project guidance."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Generic cross-project guidance."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Project guidance; crush init creates AGENTS.md by default, and the filename can be changed with option initialize-as."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/charmbracelet/crush/blob/main/docs/config/README.md#mcp"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "other",
+        "paths": {
+          "default": "~/.config/crush/crushrc",
+          "win32": "%USERPROFILE%\\.config\\crush\\crushrc"
+        },
+        "surfaces": ["cli"],
+        "description": "Global servers added with mcp add."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "other",
+        "paths": {
+          "default": "./.crushrc"
+        },
+        "surfaces": ["cli"],
+        "description": "Project MCP declarations; ./crushrc is also read."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://github.com/charmbracelet/crush#readme"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared XDG skills root."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.config/crush/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Crush-specific user skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared personal skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.claude/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Claude-compatible personal skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".crush/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Crush-specific project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Claude-compatible project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".cursor/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Cursor-compatible project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/charmbracelet/crush/blob/main/docs/config/README.md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "other",
+        "paths": {
+          "default": "~/.config/crush/crushrc",
+          "win32": "%USERPROFILE%\\.config\\crush\\crushrc"
+        },
+        "surfaces": ["cli"],
+        "description": "Current preferred configuration format."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "other",
+        "paths": {
+          "default": "./.crushrc"
+        },
+        "surfaces": ["cli"],
+        "description": "Highest-priority project configuration."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "other",
+        "paths": {
+          "default": "./crushrc"
+        },
+        "surfaces": ["cli"],
+        "description": "Second-priority project configuration."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.config/crush/crush.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Legacy JSON configuration, still accepted but deprecated."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "./.crush.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Legacy project JSON configuration, still accepted but deprecated."
+      }
+    ]
+  }
+}

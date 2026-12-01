@@ -1,0 +1,277 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "github-copilot",
+  "identity": {
+    "vendor": {
+      "id": "github",
+      "name": "GitHub"
+    },
+    "display_name": "GitHub Copilot",
+    "description": "GitHub's AI coding agent for the terminal, IDEs, desktop app, and GitHub.com.",
+    "status": "active",
+    "aliases": ["copilot", "copilot-cli", "gh-copilot"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://github.com/features/copilot",
+      "docs": "https://docs.github.com/en/copilot",
+      "github": "https://github.com/github/copilot-cli",
+      "changelog": "https://github.com/github/copilot-cli/blob/main/changelog.md"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/github-copilot/color.svg",
+    "light": "icons/github-copilot/light.svg",
+    "dark": "icons/github-copilot/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.copilot/copilot-instructions.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Personal instructions applied to every session; COPILOT_HOME relocates the folder."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.copilot/instructions"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Additional personal *.instructions.md files."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".github/copilot-instructions.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Repository-wide instructions."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".github/instructions"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Path-scoped **/*.instructions.md files using applyTo."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Agent instructions discovered from the repository root, working directory, intermediate directories, and touched-file paths."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Agent instructions accepted by Copilot CLI and the VS Code local harness."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".claude/CLAUDE.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Additional agent-instruction file recognized by Copilot CLI."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "GEMINI.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Agent instructions accepted by Copilot CLI."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.copilot/mcp-config.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User-level servers under the top-level mcpServers key; COPILOT_HOME relocates the folder."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Workspace or repository servers, searched from the working directory up to the repository root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".github/mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared, committed repository servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".vscode/mcp.json"
+        },
+        "surfaces": ["ide"],
+        "description": "VS Code editor-managed servers using the Local servers format."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.copilot/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Personal skills, each with a SKILL.md file."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared personal agent skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".github/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Repository skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Claude-compatible project skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "links": {
+      "docs": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/github-copilot/managed-settings.json",
+          "darwin": "/Library/Application Support/GitHubCopilot/managed-settings.json",
+          "win32": "%ProgramFiles%\\GitHubCopilot\\managed-settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "MDM or managed settings."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.copilot/settings.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Main editable user settings; comments are supported."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.copilot/config.json"
+        },
+        "surfaces": ["cli"],
+        "description": "CLI-managed state such as authentication, plugins, and trusted folders; do not edit by hand."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".github/copilot/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared repository settings; only supported keys apply."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".github/copilot/settings.local.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Personal uncommitted repository overrides; overrides the shared repository file."
+      }
+    ]
+  }
+}

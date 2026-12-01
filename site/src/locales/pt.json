@@ -1,0 +1,131 @@
+{
+  "common": {
+    "repository": "Repositório",
+    "agentsJson": "agents.json",
+    "schema": "Esquema",
+    "copied": "Copiado"
+  },
+  "language": {
+    "groupLabel": "Idioma"
+  },
+  "theme": {
+    "groupLabel": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "iconMode": {
+    "groupLabel": "Ícones",
+    "color": "Cor",
+    "adaptive": "Adaptativo"
+  },
+  "home": {
+    "title": "Catálogo de agentes",
+    "activeAgents_one": "{{count}} agente ativo",
+    "activeAgents_many": "{{count}} agentes ativos",
+    "activeAgents_other": "{{count}} agentes ativos",
+    "searchLabel": "Buscar agentes",
+    "searchPlaceholder": "Buscar por nome, ID, fornecedor ou alias",
+    "searchClear": "Limpar busca",
+    "filtersLabel": "Filtros",
+    "surfacesLabel": "Interfaces",
+    "platformsLabel": "Plataformas",
+    "sectionsLabel": "Seções",
+    "filterClear": "Limpar filtros",
+    "vendorFilterLabel": "Fornecedor",
+    "vendorAll": "Todos os fornecedores",
+    "resetFilters": "Redefinir filtros",
+    "emptyTitle": "Nenhum agente encontrado",
+    "emptyBody": "Ajuste a busca ou os filtros, ou redefina-os para explorar o catálogo completo."
+  },
+  "card": {
+    "locations_one": "{{count}} local",
+    "locations_many": "{{count}} locais",
+    "locations_other": "{{count}} locais"
+  },
+  "agent": {
+    "backToCatalog": "Voltar ao catálogo",
+    "copyId": "Copiar ID",
+    "vendor": "Fornecedor",
+    "aliases": "Apelidos",
+    "surfaces": "Interfaces",
+    "platforms": "Plataformas",
+    "lastVerified": "Última verificação",
+    "linksTitle": "Links",
+    "precedenceLabel": "Precedência",
+    "precedenceHint": "Da maior para a menor. O registro apenas documenta a ordem indicada na documentação; não mescla configurações.",
+    "sectionLinksTitle": "Documentação",
+    "locationsTitle": "Locais",
+    "pathDefault": "Padrão",
+    "pathDarwin": "macOS",
+    "pathLinux": "Linux",
+    "pathWin32": "Windows",
+    "pathUsesDefault": "Usa o valor padrão",
+    "iconsTitle": "Variantes de ícone",
+    "iconOnLight": "Fundo claro",
+    "iconOnDark": "Fundo escuro",
+    "iconFallback": "Fallback para color",
+    "copyIconUrl": "Copiar URL SVG",
+    "downloadIcon": "Baixar SVG",
+    "codeTitle": "Dados brutos e integração",
+    "integrationTab": "Trechos de integração",
+    "rawJson": "JSON bruto",
+    "copyJson": "Copiar JSON",
+    "downloadJson": "Baixar JSON",
+    "openJson": "Abrir JSON estático",
+    "esmImport": "Importação ESM",
+    "staticFetch": "Fetch HTTP estático",
+    "copyCode": "Copiar código",
+    "schema": "Esquema do Agente"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "O caminho ou identificador do agente não existe. Pode ter sido arquivado ou o link pode estar incorreto.",
+    "backToCatalog": "Voltar ao catálogo"
+  },
+  "domain": {
+    "surface": {
+      "cli": "CLI",
+      "ide": "IDE",
+      "desktop": "Desktop",
+      "web": "Web"
+    },
+    "platform": {
+      "darwin": "macOS",
+      "linux": "Linux",
+      "win32": "Windows"
+    },
+    "scope": {
+      "managed": "Gerenciado",
+      "user": "Usuário",
+      "project": "Projeto",
+      "project_local": "Projeto local"
+    },
+    "kind": {
+      "file": "Arquivo",
+      "directory": "Diretório"
+    },
+    "format": {
+      "json": "JSON",
+      "jsonc": "JSONC",
+      "toml": "TOML",
+      "yaml": "YAML",
+      "markdown": "Markdown",
+      "text": "Text",
+      "other": "Other"
+    },
+    "link": {
+      "official": "Site oficial",
+      "docs": "Documentação",
+      "github": "GitHub",
+      "changelog": "Registro de alterações",
+      "other": "Outro"
+    },
+    "section": {
+      "context": "Contexto",
+      "mcp": "MCP",
+      "skills": "Habilidades",
+      "configuration": "Configuração"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "qoder",
+  "identity": {
+    "vendor": {
+      "id": "qoder",
+      "name": "Qoder"
+    },
+    "display_name": "Qoder",
+    "description": "Qoder's agentic coding platform, available as a CLI plus IDE, desktop, JetBrains, and web surfaces for delegated coding tasks.",
+    "status": "active",
+    "aliases": ["qoder-cli", "qodercli", "qoder-cn", "qodercn"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://qoder.com",
+      "docs": "https://docs.qoder.com",
+      "github": "https://github.com/Qoder-AI",
+      "changelog": "https://changelog.qoder.com/"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/qoder/color.svg",
+    "light": "icons/qoder/light.svg",
+    "dark": "icons/qoder/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.qoder.com/cli/memory"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.qoder/AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Personal cross-project guidance."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.qoder/rules"
+        },
+        "surfaces": ["cli"],
+        "description": "User topic rules stored as markdown files."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared team guidance; the search walks upward and stops at the directory containing .git."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".qoder/rules"
+        },
+        "surfaces": ["cli"],
+        "description": "Project topic rules stored as markdown files."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.local.md"
+        },
+        "surfaces": ["cli"],
+        "description": "Private machine-local guidance."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://docs.qoder.com/cli/mcp-reference"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.qoder/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "User-level mcpServers beside provider settings; the China build uses ~/.qoder-cn."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".qoder/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared project servers, usually requiring approval."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".mcp.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Root-level mcpServers, usually requiring approval."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".qoder/settings.local.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Machine-local servers, loaded only in trusted directories."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["user", "project"],
+    "links": {
+      "docs": "https://docs.qoder.com/cli/Skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.qoder/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Personal skills, each with a SKILL.md file."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".qoder/skills"
+        },
+        "surfaces": ["cli"],
+        "description": "Project-scoped skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://docs.qoder.com/cli/settings"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.qoder/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Default user configuration directory; QODER_CONFIG_DIR relocates it."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".qoder/settings.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Shared team settings meant to be committed."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".qoder/settings.local.json"
+        },
+        "surfaces": ["cli"],
+        "description": "Personal machine overrides, normally gitignored."
+      }
+    ]
+  }
+}

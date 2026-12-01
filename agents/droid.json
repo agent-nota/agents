@@ -1,0 +1,242 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "droid",
+  "identity": {
+    "vendor": {
+      "id": "factory-ai",
+      "name": "Factory AI"
+    },
+    "display_name": "Droid",
+    "description": "Factory's coding agent that plans, implements, reviews, tests, and ships software from the terminal, IDE, desktop, or headless execution.",
+    "status": "active",
+    "aliases": ["factory", "factory-droid", "droid-cli"],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://factory.com/",
+      "docs": "https://docs.factory.com/",
+      "github": "https://github.com/factory-ai/factory",
+      "changelog": "https://docs.factory.com/docs/changelog/release-notes"
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/droid/color.svg",
+    "light": "icons/droid/light.svg",
+    "dark": "icons/droid/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://docs.factory.com/docs/harness/agents-md"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Repository-root or nested AGENTS.md, searched upward to the Git root; agents.md, Agents.md, CLAUDE.md, and Claude.md are also read."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.factory"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal instruction directory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal compatibility instruction directory."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agent"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal compatibility instruction directory."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".factory"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Context directory checked at each project level."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project compatibility context directory."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agent"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project compatibility context directory."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.factory.com/docs/harness/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.factory/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal mcpServers available in every project."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".factory/mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project-root or ancestor-folder mcpServers shared by nested projects."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://docs.factory.com/docs/harness/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.factory/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal skills, each with a SKILL.md and YAML frontmatter."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".factory/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project and nested-project-area skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal compatibility skills root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project compatibility skills root."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agent/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Personal compatibility skills root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agent/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project compatibility skills root."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project_local", "project", "user"],
+    "links": {
+      "docs": "https://docs.factory.com/docs/droid-cli/settings"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.factory/settings.json",
+          "win32": "%USERPROFILE%\\.factory\\settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User settings, created with defaults on first droid run."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.factory/settings.local.json",
+          "win32": "%USERPROFILE%\\.factory\\settings.local.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User overrides that merge over user settings.json."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".factory/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project settings."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".factory/settings.local.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project-local overrides that merge over project settings.json and should not be committed."
+      }
+    ]
+  }
+}

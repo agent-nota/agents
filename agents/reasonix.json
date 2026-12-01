@@ -1,0 +1,183 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "reasonix",
+  "identity": {
+    "vendor": {
+      "id": "esengine",
+      "name": "esengine"
+    },
+    "display_name": "Reasonix",
+    "description": "Single-binary coding agent with terminal, desktop, Web, and ACP surfaces; the repository was archived in November 2026.",
+    "status": "discontinued",
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://reasonix.io",
+      "docs": "https://github.com/esengine/DeepSeek-Reasonix/tree/studio/docs",
+      "github": "https://github.com/esengine/DeepSeek-Reasonix",
+      "changelog": "https://github.com/esengine/DeepSeek-Reasonix/releases"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["deepseek-reasonix"]
+  },
+  "icon": {
+    "color": "icons/reasonix/color.svg",
+    "light": "icons/reasonix/light.svg",
+    "dark": "icons/reasonix/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/esengine/DeepSeek-Reasonix/blob/studio/docs/CONFIG_PATHS.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Instruction files use REASONIX.md, AGENTS.md, and CLAUDE.md names with local variants; deeper directories win and user-global files load from the Reasonix home.",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Workspace instructions from the root to the target directory; REASONIX.md and CLAUDE.md are also recognized."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".reasonix/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project rule files; Claude-compatible rules are also read."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.reasonix/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User-global rule files."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/esengine/DeepSeek-Reasonix/blob/studio/docs/CONFIG_PATHS.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared as plugins in TOML configuration or in a project .mcp.json file; project declarations override global ones.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.reasonix/config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User MCP servers declared as plugin entries."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "reasonix.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project MCP servers declared as plugin entries; the .reasonix/reasonix.toml fallback is also read."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Compatible project MCP file, overridden by reasonix.toml declarations."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/esengine/DeepSeek-Reasonix/blob/studio/docs/SKILLS.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file discovered from project, custom, global, and built-in roots, with project skills winning name collisions.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.reasonix/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User skills in the Reasonix home."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".reasonix/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project skills, ranked above global skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://github.com/esengine/DeepSeek-Reasonix/blob/studio/docs/CONFIG_PATHS.md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Configuration uses a user config.toml and a project reasonix.toml; CLI flags override the project file, which overrides global configuration.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "~/.reasonix/config.toml",
+          "win32": "%APPDATA%\\reasonix\\config.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User configuration."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "toml",
+        "paths": {
+          "default": "reasonix.toml"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project configuration; .reasonix/reasonix.toml is the fallback and the root file wins when both exist."
+      }
+    ]
+  }
+}

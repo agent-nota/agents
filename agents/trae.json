@@ -1,0 +1,158 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "trae",
+  "identity": {
+    "vendor": {
+      "id": "bytedance",
+      "name": "ByteDance"
+    },
+    "display_name": "Trae",
+    "description": "ByteDance's AI IDE, shipped as international TRAE and China TRAE CN, with agent and SOLO modes, project and user rules, Agent Skills, and MCP.",
+    "status": "active",
+    "aliases": ["trae-cn", "trae-ai", "trae-ide"],
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://www.trae.ai/",
+      "docs": "https://docs.trae.ai/",
+      "changelog": "https://www.trae.ai/changelog",
+      "other": [
+        {
+          "title": "China site",
+          "url": "https://www.trae.cn/"
+        },
+        {
+          "title": "China docs",
+          "url": "https://docs.trae.cn/"
+        }
+      ]
+    },
+    "last_verified": "2026-12-01"
+  },
+  "icon": {
+    "color": "icons/trae/color.svg",
+    "light": "icons/trae/light.svg",
+    "dark": "icons/trae/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://docs.trae.ai/ide/rules"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.trae/user_rules",
+          "win32": "%USERPROFILE%\\.trae\\user_rules"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "International build global rules directory with Markdown rule files."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.trae-cn/user_rules",
+          "win32": "%USERPROFILE%\\.trae-cn\\user_rules"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "China build global rules directory with Markdown rule files."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".trae/rules"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project rules, recursively read up to three nested levels and also read from subdirectory .trae/rules folders."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project-root AGENTS.md, included when Settings > Rules & Memories > Include AGENTS.md in the context is enabled."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project-root CLAUDE.md and CLAUDE.local.md, imported compatibility rules when enabled."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://docs.trae.ai/ide/add-mcp-servers"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".trae/mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project mcpServers; requires Enable Project MCP in Settings > MCP, and supports stdio and HTTP/SSE/Streamable HTTP."
+      }
+    ]
+  },
+  "skills": {
+    "links": {
+      "docs": "https://docs.trae.ai/ide/skills"
+    },
+    "last_verified": "2026-12-01",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.trae/skills",
+          "win32": "%USERPROFILE%\\.trae\\skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "International build global skills root; each skill is a directory with SKILL.md."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.trae-cn/skills",
+          "win32": "%USERPROFILE%\\.trae-cn\\skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "China build global skills root."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".trae/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project skills root; only trusted project directories are scanned."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project Agent Skills compatibility root, enabled separately in Settings > Skills & Commands."
+      }
+    ]
+  }
+}

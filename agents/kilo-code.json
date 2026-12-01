@@ -1,0 +1,183 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "kilo-code",
+  "identity": {
+    "vendor": {
+      "id": "kilo",
+      "name": "Kilo Code, Inc."
+    },
+    "display_name": "Kilo Code",
+    "description": "Open-source coding agent for VS Code, JetBrains IDEs, the terminal, desktop, and Cloud Agents.",
+    "status": "active",
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://kilo.ai/",
+      "docs": "https://kilo.ai/docs",
+      "github": "https://github.com/Kilo-Org/kilocode",
+      "changelog": "https://github.com/Kilo-Org/kilocode/releases"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["kilocode"]
+  },
+  "icon": {
+    "color": "icons/kilo-code/color.svg",
+    "light": "icons/kilo-code/light.svg",
+    "dark": "icons/kilo-code/dark.svg"
+  },
+  "context": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kilo.ai/docs/customize/agents-md"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Project AGENTS.md files and registered instruction files load from the workspace; global AGENTS.md and instructions from kilo.jsonc apply across projects, and project instructions win conflicts.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.config/kilo/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Global instructions; a Claude Code CLAUDE.md fallback is used until migration is attempted."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Preferred root instructions; AGENT.md, CLAUDE.md, CONTEXT.md, and legacy .kilocoderules are also recognized."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".kilocode/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Legacy project rules directory, still auto-included."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kilo.ai/docs/automate/mcp/using-in-kilo-code"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under the top-level mcp key in kilo.jsonc; project configuration overrides global configuration.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/kilo/kilo.jsonc"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User MCP servers in the main Kilo configuration."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "kilo.jsonc"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project MCP servers; .kilo/kilo.jsonc and the legacy opencode.json are also recognized."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kilo.ai/docs/customize/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; project .kilo/skills outranks global ~/.kilo/skills, and shared agents roots are also discovered.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.kilo/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Global Kilo skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".kilo/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project skills, ranked above global skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://kilo.ai/docs/getting-started/settings"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Kilo reads JSONC or JSON configuration from the user config directory and the project; project settings override user settings.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/kilo/kilo.jsonc"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "User configuration, including instructions, MCP, and skills paths."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "kilo.jsonc"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Project configuration; .kilo/kilo.jsonc and .json variants are also recognized."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "jsonc",
+        "paths": {
+          "default": "~/.config/kilo/tui.jsonc"
+        },
+        "surfaces": ["cli"],
+        "description": "User CLI TUI configuration."
+      }
+    ]
+  }
+}

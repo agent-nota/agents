@@ -1,0 +1,172 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "oh-my-pi",
+  "identity": {
+    "vendor": {
+      "id": "stencil-labs",
+      "name": "Stencil Labs"
+    },
+    "display_name": "Oh My Pi",
+    "description": "Pi-based terminal coding agent with an integrated IDE workflow and ACP editor support.",
+    "status": "active",
+    "surfaces": ["cli", "ide"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://omp.sh",
+      "docs": "https://omp.sh/docs",
+      "github": "https://github.com/can1357/oh-my-pi",
+      "changelog": "https://github.com/can1357/oh-my-pi/blob/main/packages/coding-agent/CHANGELOG.md"
+    },
+    "last_verified": "2026-12-01",
+    "aliases": ["omp"]
+  },
+  "icon": {
+    "color": "icons/oh-my-pi/color.svg",
+    "light": "icons/oh-my-pi/light.svg",
+    "dark": "icons/oh-my-pi/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://omp.sh/docs/context-files"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Project and user AGENTS.md files load, with .omp files overriding compatible sources in the same directory and @path imports supported.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.omp/agent/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User-global instructions."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project instructions at the repository root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".omp/AGENTS.md"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project instructions that override compatible sources in the same directory."
+      }
+    ]
+  },
+  "mcp": {
+    "links": {
+      "docs": "https://omp.sh/docs/mcp"
+    },
+    "last_verified": "2026-12-01",
+    "description": "MCP servers are declared under mcpServers in JSON; project configuration can be disabled, and the first definition wins on duplicate names.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.omp/agent/mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User MCP servers."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".omp/mcp.json"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project MCP servers, controlled by mcp.enableProjectConfig."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://omp.sh/docs/skills"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Skills are directories with a SKILL.md file; native .omp roots outrank plugin and compatible Claude, Agent, Codex, OpenCode, and GitHub roots.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.omp/agent/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User skills."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared user skills."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".omp/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project skills; the nearest directory wins."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".agents/skills"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Shared project skills."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["project", "user"],
+    "links": {
+      "docs": "https://omp.sh/docs/settings"
+    },
+    "last_verified": "2026-12-01",
+    "description": "Configuration is YAML in the user agent directory and the project .omp directory; project configuration and command-line overlays apply after global settings.",
+    "locations": [
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": "~/.omp/agent/config.yml"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "User configuration; named profiles can replace it."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "yaml",
+        "paths": {
+          "default": ".omp/config.yml"
+        },
+        "surfaces": ["cli", "ide"],
+        "description": "Project configuration, read only from the startup directory."
+      }
+    ]
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "id": "claude-code",
+  "identity": {
+    "vendor": {
+      "id": "anthropic",
+      "name": "Anthropic"
+    },
+    "display_name": "Claude Code",
+    "description": "Anthropic's AI coding Agent available across CLI, IDE, desktop, and web surfaces.",
+    "status": "active",
+    "aliases": [],
+    "surfaces": ["cli", "ide", "desktop", "web"],
+    "platforms": ["darwin", "linux", "win32"],
+    "links": {
+      "official": "https://claude.com/product/claude-code",
+      "docs": "https://code.claude.com/docs/en/overview",
+      "github": "https://github.com/anthropics/claude-code",
+      "changelog": "https://code.claude.com/docs/en/changelog"
+    },
+    "last_verified": "2026-11-24"
+  },
+  "icon": {
+    "color": "icons/claude-code/color.svg",
+    "light": "icons/claude-code/light.svg",
+    "dark": "icons/claude-code/dark.svg"
+  },
+  "context": {
+    "links": {
+      "docs": "https://code.claude.com/docs/en/memory",
+      "other": [
+        {
+          "title": "Claude directory reference",
+          "url": "https://code.claude.com/docs/en/claude-directory"
+        }
+      ]
+    },
+    "last_verified": "2026-11-24",
+    "description": "Persistent instruction files and modular rules directories concatenated into session context from broadest to most specific scope.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "/etc/claude-code/CLAUDE.md",
+          "darwin": "/Library/Application Support/ClaudeCode/CLAUDE.md",
+          "linux": "/etc/claude-code/CLAUDE.md",
+          "win32": "C:\\Program Files\\ClaudeCode\\CLAUDE.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Organization-wide managed instruction file."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "~/.claude/CLAUDE.md",
+          "win32": "%USERPROFILE%\\.claude\\CLAUDE.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal instructions applied across all local projects."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.claude/rules",
+          "win32": "%USERPROFILE%\\.claude\\rules"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal modular Markdown rules directory applied across all local projects."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project instructions at the project root."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": ".claude/CLAUDE.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project instructions stored inside the .claude directory."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/rules"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared modular Markdown rules directory for the project."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "AGENTS.md"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared repository instructions in the cross-agent AGENTS.md format."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "markdown",
+        "paths": {
+          "default": "CLAUDE.local.md"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal project-specific instructions intended to stay out of version control."
+      }
+    ]
+  },
+  "mcp": {
+    "precedence": ["managed", "project_local", "project", "user"],
+    "links": {
+      "docs": "https://code.claude.com/docs/en/mcp",
+      "other": [
+        {
+          "title": "Managed MCP configuration",
+          "url": "https://code.claude.com/docs/en/managed-mcp"
+        }
+      ]
+    },
+    "last_verified": "2026-11-24",
+    "description": "Model Context Protocol (MCP) server configuration files; managed configuration takes highest precedence, followed by project-local, project, and user scopes.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/claude-code/managed-mcp.json",
+          "darwin": "/Library/Application Support/ClaudeCode/managed-mcp.json",
+          "linux": "/etc/claude-code/managed-mcp.json",
+          "win32": "C:\\Program Files\\ClaudeCode\\managed-mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Organization-managed MCP server catalog providing exclusive control over active servers."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.claude.json",
+          "win32": "%USERPROFILE%\\.claude.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Private MCP server definitions for the current project (local scope), kept out of version control."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".mcp.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Team-shared project MCP server definitions at the project root."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.claude.json",
+          "win32": "%USERPROFILE%\\.claude.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal cross-project MCP server definitions stored in the user configuration file."
+      }
+    ]
+  },
+  "skills": {
+    "precedence": ["managed", "user", "project"],
+    "links": {
+      "docs": "https://code.claude.com/docs/en/skills"
+    },
+    "last_verified": "2026-11-24",
+    "description": "Skill directories discovered by Claude Code; when names collide, managed skills override user skills and user skills override project skills.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "directory",
+        "paths": {
+          "default": "/etc/claude-code/.claude/skills",
+          "darwin": "/Library/Application Support/ClaudeCode/.claude/skills",
+          "linux": "/etc/claude-code/.claude/skills",
+          "win32": "C:\\Program Files\\ClaudeCode\\.claude\\skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Organization-deployed skills directory inside the managed settings path."
+      },
+      {
+        "scope": "user",
+        "kind": "directory",
+        "paths": {
+          "default": "~/.claude/skills",
+          "win32": "%USERPROFILE%\\.claude\\skills"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal skills directory available across all local projects."
+      },
+      {
+        "scope": "project",
+        "kind": "directory",
+        "paths": {
+          "default": ".claude/skills"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Shared project skills directory."
+      }
+    ]
+  },
+  "configuration": {
+    "precedence": ["managed", "project_local", "project", "user"],
+    "links": {
+      "docs": "https://code.claude.com/docs/en/settings",
+      "other": [
+        {
+          "title": "Managed settings",
+          "url": "https://code.claude.com/docs/en/managed-settings"
+        }
+      ]
+    },
+    "last_verified": "2026-11-24",
+    "description": "Settings and permission configuration locations; managed settings take highest precedence, followed by project-local, shared project, and user settings.",
+    "locations": [
+      {
+        "scope": "managed",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "/etc/claude-code/managed-settings.json",
+          "darwin": "/Library/Application Support/ClaudeCode/managed-settings.json",
+          "linux": "/etc/claude-code/managed-settings.json",
+          "win32": "C:\\Program Files\\ClaudeCode\\managed-settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Organization-enforced managed settings file."
+      },
+      {
+        "scope": "managed",
+        "kind": "directory",
+        "paths": {
+          "default": "/etc/claude-code/managed-settings.d",
+          "darwin": "/Library/Application Support/ClaudeCode/managed-settings.d",
+          "linux": "/etc/claude-code/managed-settings.d",
+          "win32": "C:\\Program Files\\ClaudeCode\\managed-settings.d"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Optional drop-in directory for organization-managed settings files."
+      },
+      {
+        "scope": "project_local",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".claude/settings.local.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal project-specific settings overrides kept out of version control."
+      },
+      {
+        "scope": "project",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": ".claude/settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop", "web"],
+        "description": "Team-shared project settings committed to version control."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.claude/settings.json",
+          "win32": "%USERPROFILE%\\.claude\\settings.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "Personal settings applied across all local projects."
+      },
+      {
+        "scope": "user",
+        "kind": "file",
+        "format": "json",
+        "paths": {
+          "default": "~/.claude.json",
+          "win32": "%USERPROFILE%\\.claude.json"
+        },
+        "surfaces": ["cli", "ide", "desktop"],
+        "description": "User-level global configuration and per-project state managed by Claude Code."
+      }
+    ]
+  }
+}

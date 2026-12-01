@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent",
+  "description": "Metadata record for a single AI Agent.",
+  "type": "object",
+  "required": ["id", "identity"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "#/$defs/identifier",
+      "description": "Stable lowercase kebab-case Agent identifier matching the filename."
+    },
+    "icon": {
+      "$ref": "#/$defs/icon"
+    },
+    "identity": {
+      "type": "object",
+      "required": ["vendor", "display_name", "status", "surfaces", "platforms", "links", "last_verified"],
+      "additionalProperties": false,
+      "properties": {
+        "vendor": {
+          "type": "object",
+          "required": ["id", "name"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "deprecated", "discontinued"]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "surfaces": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/surface"
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/platform"
+          }
+        },
+        "links": {
+          "type": "object",
+          "required": ["official", "docs"],
+          "additionalProperties": false,
+          "properties": {
+            "official": {
+              "$ref": "#/$defs/url"
+            },
+            "docs": {
+              "$ref": "#/$defs/url"
+            },
+            "github": {
+              "$ref": "#/$defs/url"
+            },
+            "changelog": {
+              "$ref": "#/$defs/url"
+            },
+            "other": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/otherLink"
+              }
+            }
+          }
+        },
+        "last_verified": {
+          "$ref": "#/$defs/isoDate"
+        }
+      }
+    },
+    "context": {
+      "$ref": "#/$defs/section"
+    },
+    "mcp": {
+      "$ref": "#/$defs/section"
+    },
+    "skills": {
+      "$ref": "#/$defs/section"
+    },
+    "configuration": {
+      "$ref": "#/$defs/section"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "icon": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "Icon paths relative to the repository root, under icons/.",
+      "properties": {
+        "color": {
+          "type": "string",
+          "minLength": 1
+        },
+        "light": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dark": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["managed", "user", "project", "project_local"]
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["file", "directory"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["json", "jsonc", "toml", "yaml", "markdown", "text", "other"]
+    },
+    "surface": {
+      "type": "string",
+      "enum": ["cli", "ide", "desktop", "web"]
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["darwin", "linux", "win32"]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "otherLink": {
+      "type": "object",
+      "required": ["title", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "sectionLinks": {
+      "type": "object",
+      "required": ["docs"],
+      "additionalProperties": false,
+      "properties": {
+        "official": {
+          "$ref": "#/$defs/url"
+        },
+        "docs": {
+          "$ref": "#/$defs/url"
+        },
+        "github": {
+          "$ref": "#/$defs/url"
+        },
+        "changelog": {
+          "$ref": "#/$defs/url"
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/otherLink"
+          }
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "required": ["default"],
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "type": "string",
+          "minLength": 1
+        },
+        "darwin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "linux": {
+          "type": "string",
+          "minLength": 1
+        },
+        "win32": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["scope", "kind", "paths", "surfaces"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "format": {
+          "$ref": "#/$defs/format"
+        },
+        "paths": {
+          "$ref": "#/$defs/paths"
+        },
+        "surfaces": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/surface"
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "file"
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "type": "object",
+            "required": ["format"],
+            "properties": {
+              "format": true
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "directory"
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "format": false
+            }
+          }
+        }
+      ]
+    },
+    "section": {
+      "type": "object",
+      "required": ["links", "last_verified", "locations"],
+      "additionalProperties": false,
+      "properties": {
+        "precedence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/scope"
+          }
+        },
+        "links": {
+          "$ref": "#/$defs/sectionLinks"
+        },
+        "last_verified": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "isoDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  }
+}
