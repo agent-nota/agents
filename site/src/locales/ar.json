@@ -47,7 +47,9 @@
     "locations_two": "موقعان ({{count}})",
     "locations_few": "{{count}} مواقع",
     "locations_many": "{{count}} موقعًا",
-    "locations_other": "{{count}} موقع"
+    "locations_other": "{{count}} موقع",
+    "pin": "تثبيت",
+    "unpin": "إلغاء التثبيت"
   },
   "agent": {
     "backToCatalog": "العودة إلى الدليل",

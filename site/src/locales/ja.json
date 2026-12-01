@@ -39,7 +39,9 @@
   },
   "card": {
     "locations_one": "設定場所 {{count}} 件",
-    "locations_other": "設定場所 {{count}} 件"
+    "locations_other": "設定場所 {{count}} 件",
+    "pin": "ピン留め",
+    "unpin": "ピン留めを解除"
   },
   "agent": {
     "backToCatalog": "一覧に戻る",

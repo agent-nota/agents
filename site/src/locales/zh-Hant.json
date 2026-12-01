@@ -39,7 +39,9 @@
   },
   "card": {
     "locations_one": "{{count}} 個設定位置",
-    "locations_other": "{{count}} 個設定位置"
+    "locations_other": "{{count}} 個設定位置",
+    "pin": "釘選",
+    "unpin": "取消釘選"
   },
   "agent": {
     "backToCatalog": "返回目錄",

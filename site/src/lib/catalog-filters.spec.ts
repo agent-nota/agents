@@ -4,6 +4,7 @@ import {
   EMPTY_CATALOG_FILTERS,
   hasActiveCatalogFilters,
   parseCatalogFilters,
+  prioritizePinnedAgents,
   selectQuickLinks,
   serializeCatalogFilters,
   type AgentDictionary,
@@ -162,6 +163,56 @@ describe('buildCatalog vendor filter', () => {
 
     expect(result.filters.vendor).toBe('');
     expect(result.entries.map((entry) => entry.id)).toEqual(['alpha', 'beta', 'gamma']);
+  });
+});
+
+describe('buildCatalog pinned ordering', () => {
+  const agents = makeDictionary(
+    makeAgent('alpha', { vendor: { id: 'anthropic', name: 'Anthropic' }, surfaces: ['cli'] }),
+    makeAgent('beta', { vendor: { id: 'openai', name: 'OpenAI' }, surfaces: ['ide'] }),
+    makeAgent('gamma', { vendor: { id: 'anthropic', name: 'Anthropic' }, surfaces: ['cli', 'ide'] }),
+    makeAgent('delta', { status: 'deprecated', vendor: { id: 'anthropic', name: 'Anthropic' } }),
+    makeAgent('epsilon', { vendor: { id: 'google', name: 'Google' }, surfaces: ['cli'] })
+  );
+
+  it('orders pinned agents first in FIFO pin order and keeps unpinned agents sorted by id', () => {
+    const result = buildCatalog(agents, EMPTY_CATALOG_FILTERS, ['gamma', 'beta']);
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['gamma', 'beta', 'alpha', 'epsilon']);
+  });
+
+  it('ignores inactive, archived, duplicate, blank, and prototype-named pinned ids', () => {
+    const result = buildCatalog(agents, EMPTY_CATALOG_FILTERS, [
+      'delta',
+      'archived_agent',
+      '',
+      'constructor',
+      '__proto__',
+      'epsilon',
+      'alpha',
+      'epsilon',
+    ]);
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['epsilon', 'alpha', 'beta', 'gamma']);
+  });
+
+  it('keeps active filters authoritative so excluded pinned agents do not bypass filtering or alter counts', () => {
+    const result = buildCatalog(agents, filters({ vendor: 'anthropic', surfaces: ['cli'] }), [
+      'beta',
+      'gamma',
+      'alpha',
+    ]);
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['gamma', 'alpha']);
+    expect(result.totalCount).toBe(4);
+  });
+
+  it('returns a fresh array without mutating the input entries in prioritizePinnedAgents', () => {
+    const original = buildCatalog(agents, EMPTY_CATALOG_FILTERS).entries;
+    const reordered = prioritizePinnedAgents(original, ['epsilon']);
+
+    expect(reordered.map((entry) => entry.id)).toEqual(['epsilon', 'alpha', 'beta', 'gamma']);
+    expect(original.map((entry) => entry.id)).toEqual(['alpha', 'beta', 'epsilon', 'gamma']);
   });
 });
 

@@ -41,7 +41,9 @@
   "card": {
     "locations_one": "{{count}} posizione",
     "locations_many": "{{count}} posizioni",
-    "locations_other": "{{count}} posizioni"
+    "locations_other": "{{count}} posizioni",
+    "pin": "Fissa",
+    "unpin": "Rimuovi fissaggio"
   },
   "agent": {
     "backToCatalog": "Torna al catalogo",

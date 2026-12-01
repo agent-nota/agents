@@ -39,7 +39,9 @@
   },
   "card": {
     "locations_one": "{{count}} Speicherort",
-    "locations_other": "{{count}} Speicherorte"
+    "locations_other": "{{count}} Speicherorte",
+    "pin": "Anheften",
+    "unpin": "Lösen"
   },
   "agent": {
     "backToCatalog": "Zurück zum Katalog",

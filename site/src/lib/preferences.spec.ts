@@ -7,9 +7,13 @@ import {
   languageDirection,
   normalizeIconMode,
   normalizeLanguage,
+  normalizePinnedAgents,
   normalizeThemeSetting,
+  parsePinnedAgents,
   resolveInitialLanguage,
   resolveTheme,
+  serializePinnedAgents,
+  togglePinnedAgent,
 } from './preferences';
 
 describe('supported languages', () => {
@@ -156,5 +160,49 @@ describe('normalizeIconMode', () => {
     expect(normalizeIconMode('adaptive')).toBe('adaptive');
     expect(normalizeIconMode('mono')).toBeUndefined();
     expect(normalizeIconMode(null)).toBeUndefined();
+  });
+});
+
+describe('pinned agent preferences', () => {
+  it('normalizes pinned ids by trimming, dropping blanks and non-strings, and preserving first-seen order', () => {
+    expect(normalizePinnedAgents([' codex ', '', '  ', 123, null, 'claude-code', 'codex', 'cursor'])).toEqual([
+      'codex',
+      'claude-code',
+      'cursor',
+    ]);
+  });
+
+  it('parses valid JSON arrays and falls back to an empty list for missing or corrupted storage values', () => {
+    expect(parsePinnedAgents('["codex","claude-code","codex"]')).toEqual(['codex', 'claude-code']);
+    expect(parsePinnedAgents('[" claude-code ", 42, "", null]')).toEqual(['claude-code']);
+    expect(parsePinnedAgents(null)).toEqual([]);
+    expect(parsePinnedAgents(undefined)).toEqual([]);
+    expect(parsePinnedAgents('')).toEqual([]);
+    expect(parsePinnedAgents('not-json')).toEqual([]);
+    expect(parsePinnedAgents('{"id":"claude-code"}')).toEqual([]);
+    expect(parsePinnedAgents('"claude-code"')).toEqual([]);
+  });
+
+  it('round-trips normalized pinned ids through serialization', () => {
+    const serialized = serializePinnedAgents([' codex ', 'claude-code', 'codex', '']);
+
+    expect(serialized).toBe('["codex","claude-code"]');
+    expect(parsePinnedAgents(serialized)).toEqual(['codex', 'claude-code']);
+  });
+
+  it('toggles pins in FIFO order without mutating the input list', () => {
+    const initial = ['claude-code', 'codex'];
+
+    const afterPin = togglePinnedAgent(initial, 'cursor');
+    expect(afterPin).toEqual(['claude-code', 'codex', 'cursor']);
+    expect(initial).toEqual(['claude-code', 'codex']);
+
+    const afterUnpin = togglePinnedAgent(afterPin, 'codex');
+    expect(afterUnpin).toEqual(['claude-code', 'cursor']);
+
+    const afterRepin = togglePinnedAgent(afterUnpin, 'codex');
+    expect(afterRepin).toEqual(['claude-code', 'cursor', 'codex']);
+
+    expect(togglePinnedAgent(afterRepin, '   ')).toEqual(['claude-code', 'cursor', 'codex']);
   });
 });

@@ -1,7 +1,7 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import i18n, { initialLanguage } from '@/lib/i18n';
-import { readPreference, writePreference } from '@/lib/preference-storage';
+import { readPreference, removePreference, writePreference } from '@/lib/preference-storage';
 import {
   DEFAULT_ICON_MODE,
   DEFAULT_THEME_SETTING,
@@ -9,7 +9,10 @@ import {
   languageDirection,
   normalizeIconMode,
   normalizeThemeSetting,
+  parsePinnedAgents,
   resolveTheme,
+  serializePinnedAgents,
+  togglePinnedAgent as togglePinnedAgentId,
   type IconMode,
   type Language,
   type ResolvedTheme,
@@ -26,6 +29,8 @@ interface PreferencesContextValue {
   resolvedTheme: ResolvedTheme;
   iconMode: IconMode;
   setIconMode: (mode: IconMode) => void;
+  pinnedAgents: readonly string[];
+  togglePinnedAgent: (id: string) => void;
 }
 
 const PreferencesContext = createContext<PreferencesContextValue | undefined>(undefined);
@@ -42,6 +47,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [iconMode, setIconMode] = useState<IconMode>(
     () => normalizeIconMode(readPreference(PREFERENCE_STORAGE_KEYS.iconMode)) ?? DEFAULT_ICON_MODE
   );
+  const [pinnedAgents, setPinnedAgents] = useState<string[]>(() =>
+    parsePinnedAgents(readPreference(PREFERENCE_STORAGE_KEYS.pinnedAgents))
+  );
+  const pinnedAgentsRef = useRef(pinnedAgents);
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() =>
     resolveTheme(themeSetting, systemPrefersDark())
   );
@@ -52,6 +61,44 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const setLanguage = useCallback((nextLanguage: Language) => {
     setLanguageState(nextLanguage);
     writePreference(PREFERENCE_STORAGE_KEYS.language, nextLanguage);
+  }, []);
+
+  // 只有手动操作才写入本地存储；全部取消置顶时移除存储键，避免空数组常驻。
+  const togglePinnedAgent = useCallback((id: string) => {
+    const next = togglePinnedAgentId(pinnedAgentsRef.current, id);
+    pinnedAgentsRef.current = next;
+    setPinnedAgents(next);
+
+    if (next.length === 0) {
+      removePreference(PREFERENCE_STORAGE_KEYS.pinnedAgents);
+    } else {
+      writePreference(PREFERENCE_STORAGE_KEYS.pinnedAgents, serializePinnedAgents(next));
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      try {
+        if (event.storageArea !== window.localStorage) {
+          return;
+        }
+      } catch {
+        return;
+      }
+
+      if (event.key !== PREFERENCE_STORAGE_KEYS.pinnedAgents && event.key !== null) {
+        return;
+      }
+
+      const next = parsePinnedAgents(event.newValue);
+      pinnedAgentsRef.current = next;
+      setPinnedAgents(next);
+    };
+
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+    };
   }, []);
 
   useEffect(() => {
@@ -92,8 +139,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       resolvedTheme,
       iconMode,
       setIconMode,
+      pinnedAgents,
+      togglePinnedAgent,
     }),
-    [language, direction, setLanguage, themeSetting, resolvedTheme, iconMode]
+    [language, direction, setLanguage, themeSetting, resolvedTheme, iconMode, pinnedAgents, togglePinnedAgent]
   );
 
   return (

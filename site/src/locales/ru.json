@@ -43,7 +43,9 @@
     "locations_one": "{{count}} расположение",
     "locations_few": "{{count}} расположения",
     "locations_many": "{{count}} расположений",
-    "locations_other": "{{count}} расположения"
+    "locations_other": "{{count}} расположения",
+    "pin": "Закрепить",
+    "unpin": "Открепить"
   },
   "agent": {
     "backToCatalog": "Назад в каталог",

@@ -39,7 +39,9 @@
   },
   "card": {
     "locations_one": "{{count}} location",
-    "locations_other": "{{count}} locations"
+    "locations_other": "{{count}} locations",
+    "pin": "Pin",
+    "unpin": "Unpin"
   },
   "agent": {
     "backToCatalog": "Back to catalog",

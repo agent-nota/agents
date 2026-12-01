@@ -247,7 +247,50 @@ function collectFacets(entries: readonly AgentEntry[]): CatalogFacets {
   };
 }
 
-export function buildCatalog(agents: AgentDictionary, filters: CatalogFilters): CatalogResult {
+// 已置顶项排在前面并保持置顶的先后顺序；未置顶项维持原有顺序。
+// 不在当前结果集中的置顶标识（含非活跃记录或被筛选排除的记录）会被自然忽略。
+export function prioritizePinnedAgents(entries: readonly AgentEntry[], pinnedIds: readonly string[]): AgentEntry[] {
+  if (entries.length <= 1 || pinnedIds.length === 0) {
+    return [...entries];
+  }
+
+  const pinRank = new Map<string, number>();
+  for (const rawId of pinnedIds) {
+    const id = rawId.trim();
+    if (id !== '' && !pinRank.has(id)) {
+      pinRank.set(id, pinRank.size);
+    }
+  }
+
+  if (pinRank.size === 0) {
+    return [...entries];
+  }
+
+  const pinned: AgentEntry[] = [];
+  const rest: AgentEntry[] = [];
+
+  for (const entry of entries) {
+    if (pinRank.has(entry.id)) {
+      pinned.push(entry);
+    } else {
+      rest.push(entry);
+    }
+  }
+
+  if (pinned.length === 0) {
+    return rest;
+  }
+
+  pinned.sort((left, right) => (pinRank.get(left.id) ?? 0) - (pinRank.get(right.id) ?? 0));
+  return [...pinned, ...rest];
+}
+
+// 置顶仅作用于筛选后的最终结果顺序，不绕过任何筛选条件，也不改变总数与筛选面。
+export function buildCatalog(
+  agents: AgentDictionary,
+  filters: CatalogFilters,
+  pinnedIds: readonly string[] = []
+): CatalogResult {
   // 站点只展示活跃产品；非活跃记录仍存在于数据与 npm 包中。
   const allEntries = normalizeAgents(agents).filter((entry) => entry.record.identity.status === 'active');
   const facets = collectFacets(allEntries);
@@ -264,7 +307,7 @@ export function buildCatalog(agents: AgentDictionary, filters: CatalogFilters): 
     vendor: selectedVendor,
   };
 
-  const entries = allEntries.filter(
+  const filteredEntries = allEntries.filter(
     (entry) =>
       matchesSearch(entry, effectiveFilters.search) &&
       matchesSelections(effectiveFilters.surfaces, entry.record.identity.surfaces) &&
@@ -272,6 +315,8 @@ export function buildCatalog(agents: AgentDictionary, filters: CatalogFilters): 
       matchesSections(entry, effectiveFilters.sections) &&
       matchesVendor(entry, effectiveFilters.vendor)
   );
+
+  const entries = prioritizePinnedAgents(filteredEntries, pinnedIds);
 
   return { filters: effectiveFilters, entries, totalCount: allEntries.length, facets };
 }

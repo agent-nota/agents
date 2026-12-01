@@ -39,7 +39,9 @@
   },
   "card": {
     "locations_one": "{{count}} 个配置位置",
-    "locations_other": "{{count}} 个配置位置"
+    "locations_other": "{{count}} 个配置位置",
+    "pin": "置顶",
+    "unpin": "取消置顶"
   },
   "agent": {
     "backToCatalog": "返回目录",

@@ -41,7 +41,9 @@
   "card": {
     "locations_one": "{{count}} ubicación",
     "locations_many": "{{count}} ubicaciones",
-    "locations_other": "{{count}} ubicaciones"
+    "locations_other": "{{count}} ubicaciones",
+    "pin": "Fijar",
+    "unpin": "Desfijar"
   },
   "agent": {
     "backToCatalog": "Volver al catálogo",
