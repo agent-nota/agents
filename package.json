@@ -1,6 +1,6 @@
 {
   "name": "@agent-nota/agents",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Vendor-neutral metadata registry for AI agents",
   "homepage": "https://github.com/agent-nota/agents#readme",
   "bugs": {
