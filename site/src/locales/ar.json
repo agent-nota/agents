@@ -5,6 +5,11 @@
     "schema": "المخطط",
     "copied": "تم النسخ"
   },
+  "relatedSites": {
+    "label": "مواقع ذات صلة",
+    "providersDescription": "Agent Nota Providers — دليل البيانات الوصفية لمزوّدي خدمات نماذج الذكاء الاصطناعي",
+    "agentWeaveDescription": "Agent Weave — مولّد قواعد الصلاحيات وإعدادات MCP داخل المتصفح"
+  },
   "language": {
     "groupLabel": "اللغة"
   },

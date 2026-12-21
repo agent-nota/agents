@@ -5,6 +5,11 @@
     "schema": "Schema",
     "copied": "Kopiert"
   },
+  "relatedSites": {
+    "label": "Verwandte Seiten",
+    "providersDescription": "Agent Nota Providers — Metadatenkatalog für KI-Modelldienstanbieter",
+    "agentWeaveDescription": "Agent Weave — Browserbasierter Generator für Berechtigungsregeln und MCP-Konfigurationen"
+  },
   "language": {
     "groupLabel": "Sprache"
   },

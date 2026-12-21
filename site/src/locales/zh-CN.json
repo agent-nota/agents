@@ -5,6 +5,11 @@
     "schema": "Schema",
     "copied": "已复制"
   },
+  "relatedSites": {
+    "label": "相关站点",
+    "providersDescription": "Agent Nota Providers — AI 模型服务元数据目录",
+    "agentWeaveDescription": "Agent Weave — 浏览器内运行的多 Agent 权限规则与 MCP 配置生成器"
+  },
   "language": {
     "groupLabel": "语言"
   },

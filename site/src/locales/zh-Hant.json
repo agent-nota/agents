@@ -5,6 +5,11 @@
     "schema": "Schema",
     "copied": "已複製"
   },
+  "relatedSites": {
+    "label": "相關站點",
+    "providersDescription": "Agent Nota Providers — AI 模型服務中繼資料目錄",
+    "agentWeaveDescription": "Agent Weave — 瀏覽器內執行的多 Agent 權限規則與 MCP 設定產生器"
+  },
   "language": {
     "groupLabel": "語言"
   },

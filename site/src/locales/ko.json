@@ -5,6 +5,11 @@
     "schema": "Schema",
     "copied": "복사됨"
   },
+  "relatedSites": {
+    "label": "관련 사이트",
+    "providersDescription": "Agent Nota Providers — AI 모델 서비스 프로바이더 메타데이터 카탈로그",
+    "agentWeaveDescription": "Agent Weave — 브라우저에서 동작하는 권한 규칙 및 MCP 설정 생성기"
+  },
   "language": {
     "groupLabel": "언어"
   },

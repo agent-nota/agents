@@ -5,6 +5,11 @@
     "schema": "Esquema",
     "copied": "Copiado"
   },
+  "relatedSites": {
+    "label": "Sitios relacionados",
+    "providersDescription": "Agent Nota Providers — Catálogo de metadatos de proveedores de modelos de IA",
+    "agentWeaveDescription": "Agent Weave — Generador en el navegador de reglas de permisos y configuración MCP"
+  },
   "language": {
     "groupLabel": "Idioma"
   },

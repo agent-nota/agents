@@ -5,6 +5,11 @@
     "schema": "Схема",
     "copied": "Скопировано"
   },
+  "relatedSites": {
+    "label": "Связанные сайты",
+    "providersDescription": "Agent Nota Providers — Каталог метаданных провайдеров AI-моделей",
+    "agentWeaveDescription": "Agent Weave — Браузерный генератор правил разрешений и конфигурации MCP"
+  },
   "language": {
     "groupLabel": "Язык"
   },

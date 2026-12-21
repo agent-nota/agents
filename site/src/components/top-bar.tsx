@@ -1,10 +1,18 @@
-import { Braces, ExternalLink, FileJson, Languages, Monitor, Moon, Sun } from 'lucide-react';
+import { Braces, ExternalLink, FileJson, Languages, LayoutGrid, Monitor, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import githubIcon from '@/assets/github-fill.svg';
 import { usePreferences } from '@/components/preferences-provider';
 import { SegmentedControl, type SegmentedOption } from '@/components/segmented-control';
-import { buttonVariants } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { resolveStaticMirrorUrl } from '@/lib/catalog';
 import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES, type ThemeSetting } from '@/lib/preferences';
@@ -12,7 +20,23 @@ import { cn } from '@/lib/utils';
 
 const base = import.meta.env.BASE_URL;
 const navLinkClass = cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-7 px-0 sm:w-auto sm:px-2.5');
+const siteLinkClass = cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'hidden lg:inline-flex');
 const repoLinkClass = buttonVariants({ variant: 'ghost', size: 'icon-sm' });
+
+const RELATED_SITES = [
+  {
+    id: 'providers',
+    label: 'Providers',
+    descriptionKey: 'relatedSites.providersDescription',
+    url: 'https://agent-nota.github.io/providers/',
+  },
+  {
+    id: 'agent-weave',
+    label: 'Agent Weave',
+    descriptionKey: 'relatedSites.agentWeaveDescription',
+    url: 'https://agent-nota.github.io/agent-weave/',
+  },
+] as const;
 
 export function TopBar() {
   const { t } = useTranslation();
@@ -48,6 +72,53 @@ export function TopBar() {
 
         <nav className="ms-auto flex flex-wrap items-center justify-end gap-1 sm:gap-1.5">
           <div className="flex items-center gap-0.5 sm:gap-1">
+            {/* 宽屏直接平铺友链，中窄屏收进紧凑下拉菜单避免顶栏换行。 */}
+            {RELATED_SITES.map((site) => (
+              <a
+                key={site.id}
+                className={siteLinkClass}
+                title={t(site.descriptionKey)}
+                href={site.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span dir="ltr">{site.label}</span>
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+            ))}
+            <span className="mx-0.5 hidden h-4 w-px bg-neutral-200 lg:block dark:bg-neutral-800" aria-hidden="true" />
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={t('relatedSites.label')}
+                    title={t('relatedSites.label')}
+                    className="lg:hidden"
+                  />
+                }
+              >
+                <LayoutGrid className="size-3.5 sm:size-4" aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-auto min-w-44">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="text-[11px]">{t('relatedSites.label')}</DropdownMenuLabel>
+                  {RELATED_SITES.map((site) => (
+                    <DropdownMenuItem
+                      key={site.id}
+                      className="justify-between gap-3 text-xs"
+                      render={<a href={site.url} target="_blank" rel="noreferrer" title={t(site.descriptionKey)} />}
+                    >
+                      <span dir="ltr">{site.label}</span>
+                      <ExternalLink className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <a
               className={navLinkClass}
               aria-label={t('common.agentsJson')}
